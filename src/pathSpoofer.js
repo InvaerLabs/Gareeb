@@ -1,7 +1,7 @@
 /**
  * @fileoverview Core process-path spoofing engine for Gareeb.
- * Creates mirrored game directories inside temp_env/, copies and renames
- * lightweight idle binaries (dummy.exe / dummy_linux), spawns target
+ * Creates mirrored game directories inside ~/.gareeb/temp_env/, copies and
+ * renames lightweight idle binaries (dummy.exe / dummy_linux), spawns target
  * processes, and cleans up temporary artifacts on exit.
  *
  * @copyright 2026 Invaer Labs
@@ -9,89 +9,80 @@
  */
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
 
-const ROOT_DIR = path.join(__dirname, '..');
-const TEMP_ENV_DIR = path.join(ROOT_DIR, 'temp_env');
+const USER_DATA_DIR = path.join(os.homedir(), '.gareeb');
+const TEMP_ENV_DIR = path.join(USER_DATA_DIR, 'temp_env');
+const ASSETS_DIR = path.join(__dirname, '..', 'assets');
 
-function normalizeExeName(fileName) {
-  if (!fileName || typeof fileName !== 'string') {
-    throw new Error('Invalid executable name in game database.');
+function normalizeExeName(rawName) {
+  const trimmed = rawName.trim();
+  if (process.platform === 'win32' && !trimmed.toLowerCase().endsWith('.exe')) {
+    return `${trimmed}.exe`;
   }
-  const trimmed = fileName.trim();
-  return trimmed.toLowerCase().endsWith('.exe') ? trimmed : `${trimmed}.exe`;
+  return trimmed;
 }
 
-function getDummyBinaryInfo() {
-  const platform = process.platform;
+function getDummyBinaryPath() {
+  const isWin = process.platform === 'win32';
+  const dummyFile = isWin ? 'dummy.exe' : 'dummy_linux';
+  const fullPath = path.join(ASSETS_DIR, dummyFile);
 
-  if (platform === 'win32') {
-    return {
-      os: 'windows',
-      sourcePath: path.join(ROOT_DIR, 'assets', 'dummy.exe'),
-      needsChmod: false
-    };
+  if (!fs.existsSync(fullPath)) {
+    throw new Error(`Missing dummy binary at ${fullPath}`);
   }
 
-  if (platform === 'linux') {
-    return {
-      os: 'linux',
-      sourcePath: path.join(ROOT_DIR, 'assets', 'dummy_linux'),
-      needsChmod: true
-    };
-  }
-
-  throw new Error(`Unsupported platform: ${platform}`);
+  return fullPath;
 }
 
 function startFakeProcess(gameData) {
-  const binaryInfo = getDummyBinaryInfo();
+  const { executable, relativePath = '', arguments: gameArgs = [] } = gameData;
 
-  if (!fs.existsSync(binaryInfo.sourcePath)) {
-    throw new Error(
-      `Dummy binary for ${binaryInfo.os} not found at: ${binaryInfo.sourcePath}`
-    );
+  if (!executable) {
+    throw new Error('Target executable name is missing.');
   }
 
-  const exeName = normalizeExeName(gameData.executable);
-  const relativePath = gameData.relativePath || '';
-  const targetDir = path.join(TEMP_ENV_DIR, relativePath);
-  const targetExePath = path.join(targetDir, exeName);
+  const targetDir = relativePath
+    ? path.join(TEMP_ENV_DIR, relativePath)
+    : TEMP_ENV_DIR;
 
   fs.mkdirSync(targetDir, { recursive: true });
-  fs.copyFileSync(binaryInfo.sourcePath, targetExePath);
 
-  if (binaryInfo.needsChmod) {
+  const targetExePath = path.join(targetDir, executable);
+  const dummySourcePath = getDummyBinaryPath();
+
+  fs.copyFileSync(dummySourcePath, targetExePath);
+
+  if (process.platform !== 'win32') {
     fs.chmodSync(targetExePath, 0o755);
   }
 
-  const child = spawn(targetExePath, gameData.arguments || [], {
-    detached: true,
-    stdio: 'inherit',
-    cwd: targetDir
+  const child = spawn(targetExePath, gameArgs, {
+    cwd: targetDir,
+    detached: false,
+    stdio: 'ignore'
   });
 
-  child.unref();
+  if (!child.pid) {
+    throw new Error(`Failed to spawn spoofed process for ${executable}`);
+  }
 
   return {
-    os: binaryInfo.os,
-    pid: child.pid,
-    exeName,
+    os: process.platform,
     exePath: targetExePath,
-    envDir: TEMP_ENV_DIR
+    pid: child.pid
   };
 }
 
 function stopFakeProcess(pid) {
   if (!pid) return;
+
   try {
-    process.kill(pid);
-    console.log(`\n[+] Stopped process with PID: ${pid}`);
-  } catch (err) {
-    if (err.code !== 'ESRCH') {
-      console.error(`[!] Failed to stop PID ${pid}:`, err.message);
-    }
+    process.kill(pid, 'SIGTERM');
+  } catch (_) {
+    // Process already exited
   }
 }
 
@@ -99,17 +90,16 @@ function cleanupTempEnv() {
   try {
     if (fs.existsSync(TEMP_ENV_DIR)) {
       fs.rmSync(TEMP_ENV_DIR, { recursive: true, force: true });
-      console.log('[+] Cleaned up temp_env directory.');
+      console.log('[+] Cleaned up ~/.gareeb/temp_env successfully.');
     }
   } catch (err) {
-    console.error('[!] Failed to clean up temp_env:', err.message);
+    console.warn(`[!] Warning: Could not fully clean up temp_env: ${err.message}`);
   }
 }
 
 module.exports = {
-  normalizeExeName,
-  getDummyBinaryInfo,
   startFakeProcess,
   stopFakeProcess,
-  cleanupTempEnv
+  cleanupTempEnv,
+  normalizeExeName
 };
