@@ -1,0 +1,152 @@
+{
+  "wwm": {
+    "name": "Where Winds Meet",
+    "executable": "wwm.exe",
+    "relativePath": "Engine/Binaries/Win64r",
+    "arguments": ["--commandline-dx12-control=1"]
+  },
+  "hsr": {
+    "name": "Honkai: Star Rail",
+    "executable": "StarRail.exe",
+    "relativePath": "Star Rail/Games",
+    "arguments": []
+  },
+  "genshin": {
+    "name": "Genshin Impact",
+    "executable": "GenshinImpact.exe",
+    "relativePath": "Genshin Impact game",
+    "arguments": []
+  },
+  "zzz": {
+    "name": "Zenless Zone Zero",
+    "executable": "ZenlessZoneZero.exe",
+    "relativePath": "ZenlessZoneZero Game",
+    "arguments": []
+  },
+  "wuwa": {
+    "name": "Wuthering Waves",
+    "executable": "Client-Win64-Shipping.exe",
+    "relativePath": "Wuthering Waves Game/Client/Binaries/Win64",
+    "arguments": []
+  },
+  "endfield": {
+    "name": "Arknights: Endfield",
+    "executable": "Endfield.exe",
+    "relativePath": "",
+    "arguments": []
+  },
+  "valorant": {
+    "name": "Valorant",
+    "executable": "VALORANT-Win64-Shipping.exe",
+    "relativePath": "ShooterGame/Binaries/Win64",
+    "arguments": []
+  },
+  "lol": {
+    "name": "League of Legends",
+    "executable": "League of Legends.exe",
+    "relativePath": "Game",
+    "arguments": []
+  },
+  "fortnite": {
+    "name": "Fortnite",
+    "executable": "FortniteClient-Win64-Shipping.exe",
+    "relativePath": "FortniteGame/Binaries/Win64",
+    "arguments": []
+  },
+  "cs2": {
+    "name": "Counter-Strike 2",
+    "executable": "cs2.exe",
+    "relativePath": "game/bin/win64",
+    "arguments": []
+  },
+  "apex": {
+    "name": "Apex Legends",
+    "executable": "r5apex.exe",
+    "relativePath": "",
+    "arguments": []
+  },
+  "rivals": {
+    "name": "Marvel Rivals",
+    "executable": "Marvel-Win64-Shipping.exe",
+    "relativePath": "MarvelGame/Marvel/Binaries/Win64",
+    "arguments": []
+  },
+  "ow2": {
+    "name": "Overwatch 2",
+    "executable": "Overwatch.exe",
+    "relativePath": "_retail_",
+    "arguments": []
+  },
+  "warframe": {
+    "name": "Warframe",
+    "executable": "Warframe.x64.exe",
+    "relativePath": "",
+    "arguments": []
+  },
+  "destiny2": {
+    "name": "Destiny 2",
+    "executable": "destiny2.exe",
+    "relativePath": "",
+    "arguments": []
+  },
+  "poe2": {
+    "name": "Path of Exile 2",
+    "executable": "PathOfExileSteam.exe",
+    "relativePath": "",
+    "arguments": []
+  },
+  "helldivers2": {
+    "name": "Helldivers 2",
+    "executable": "helldivers2.exe",
+    "relativePath": "bin",
+    "arguments": []
+  },
+  "r6": {
+    "name": "Tom Clancy's Rainbow Six Siege",
+    "executable": "RainbowSix.exe",
+    "relativePath": "",
+    "arguments": []
+  },
+  "pubg": {
+    "name": "PUBG: BATTLEGROUNDS",
+    "executable": "TslGame.exe",
+    "relativePath": "TslGame/Binaries/Win64",
+    "arguments": []
+  },
+  "dota2": {
+    "name": "Dota 2",
+    "executable": "dota2.exe",
+    "relativePath": "game/bin/win64",
+    "arguments": []
+  },
+  "deltaforce": {
+    "name": "Delta Force",
+    "executable": "DeltaForceClient-Win64-Shipping.exe",
+    "relativePath": "Game/Binaries/Win64",
+    "arguments": []
+  },
+  "oncehuman": {
+    "name": "Once Human",
+    "executable": "ONCE_HUMAN.exe",
+    "relativePath": "",
+    "arguments": []
+  },
+  "thefinals": {
+    "name": "THE FINALS",
+    "executable": "Discovery.exe",
+    "relativePath": "Discovery/Binaries/Win64",
+    "arguments": []
+  },
+  "rocketleague": {
+    "name": "Rocket League",
+    "executable": "RocketLeague.exe",
+    "relativePath": "Binaries/Win64",
+    "arguments": []
+  },
+  "cp2077": {
+    "name": "Cyberpunk 2077",
+    "executable": "Cyberpunk2077.exe",
+    "relativePath": "bin/x64",
+    "arguments": []
+  }
+}
