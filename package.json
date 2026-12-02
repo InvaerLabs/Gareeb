@@ -1,6 +1,6 @@
 {
   "name": "gareeb",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "A lightweight process-path spoofer for Discord quests — built for the gareeb.",
   "main": "./src/index.js",
   "bin": {
@@ -11,7 +11,8 @@
     "database/",
     "assets/",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "start": "node src/index.js"
