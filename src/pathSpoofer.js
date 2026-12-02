@@ -13,47 +13,58 @@ const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
 
-const USER_DATA_DIR = path.join(os.homedir(), '.gareeb');
-const TEMP_ENV_DIR = path.join(USER_DATA_DIR, 'temp_env');
+const GAREEB_DIR = path.join(os.homedir(), '.gareeb');
+const TEMP_ENV_DIR = path.join(GAREEB_DIR, 'temp_env');
 const ASSETS_DIR = path.join(__dirname, '..', 'assets');
 
-function normalizeExeName(rawName) {
-  const trimmed = rawName.trim();
-  if (process.platform === 'win32' && !trimmed.toLowerCase().endsWith('.exe')) {
-    return `${trimmed}.exe`;
+function getDummyBinarySource() {
+  const platform = process.platform;
+  if (platform === 'win32') {
+    return path.join(ASSETS_DIR, 'dummy.exe');
   }
-  return trimmed;
+  if (platform === 'linux') {
+    return path.join(ASSETS_DIR, 'dummy_linux');
+  }
+  throw new Error(`Unsupported OS: ${platform}. Only Windows and Linux are supported.`);
 }
 
-function getDummyBinaryPath() {
-  const isWin = process.platform === 'win32';
-  const dummyFile = isWin ? 'dummy.exe' : 'dummy_linux';
-  const fullPath = path.join(ASSETS_DIR, dummyFile);
-
-  if (!fs.existsSync(fullPath)) {
-    throw new Error(`Missing dummy binary at ${fullPath}`);
+function cleanupTempEnv() {
+  try {
+    if (fs.existsSync(TEMP_ENV_DIR)) {
+      fs.rmSync(TEMP_ENV_DIR, { recursive: true, force: true });
+    }
+  } catch (err) {
+    // Ignore cleanup errors if OS briefly holds a file lock
   }
-
-  return fullPath;
 }
 
 function startFakeProcess(gameData) {
-  const { executable, relativePath = '', arguments: gameArgs = [] } = gameData;
-
-  if (!executable) {
-    throw new Error('Target executable name is missing.');
+  if (!gameData || (!gameData.executable && !gameData.osExecutables)) {
+    throw new Error('Invalid game configuration: missing executable metadata.');
   }
 
+  const dummySource = getDummyBinarySource();
+  if (!fs.existsSync(dummySource)) {
+    throw new Error(`Dummy binary not found at: ${dummySource}`);
+  }
+
+  // Prefer OS-specific executable metadata if available, otherwise fallback
+  const osOverride = gameData.osExecutables?.[process.platform];
+  const executable = osOverride?.executable || gameData.executable;
+  const relativePath = osOverride?.relativePath ?? (gameData.relativePath || '');
+  const gameArgs = gameData.arguments || [];
+
+  // Clean previous environment and create fresh mirrored directory
+  cleanupTempEnv();
+
   const targetDir = relativePath
-    ? path.join(TEMP_ENV_DIR, relativePath)
+    ? path.join(TEMP_ENV_DIR, ...relativePath.split(/[\\/]+/).filter(Boolean))
     : TEMP_ENV_DIR;
 
   fs.mkdirSync(targetDir, { recursive: true });
 
   const targetExePath = path.join(targetDir, executable);
-  const dummySourcePath = getDummyBinaryPath();
-
-  fs.copyFileSync(dummySourcePath, targetExePath);
+  fs.copyFileSync(dummySource, targetExePath);
 
   if (process.platform !== 'win32') {
     fs.chmodSync(targetExePath, 0o755);
@@ -65,41 +76,30 @@ function startFakeProcess(gameData) {
     stdio: 'ignore'
   });
 
-  if (!child.pid) {
-    throw new Error(`Failed to spawn spoofed process for ${executable}`);
-  }
+  child.on('error', (err) => {
+    console.error(`[!] Spoofed process error: ${err.message}`);
+  });
 
   return {
-    os: process.platform,
+    pid: child.pid,
     exePath: targetExePath,
-    pid: child.pid
+    os: process.platform
   };
 }
 
 function stopFakeProcess(pid) {
   if (!pid) return;
-
   try {
     process.kill(pid, 'SIGTERM');
-  } catch (_) {
-    // Process already exited
-  }
-}
-
-function cleanupTempEnv() {
-  try {
-    if (fs.existsSync(TEMP_ENV_DIR)) {
-      fs.rmSync(TEMP_ENV_DIR, { recursive: true, force: true });
-      console.log('[+] Cleaned up ~/.gareeb/temp_env successfully.');
-    }
   } catch (err) {
-    console.warn(`[!] Warning: Could not fully clean up temp_env: ${err.message}`);
+    // Process may have already exited
   }
 }
 
 module.exports = {
+  GAREEB_DIR,
+  TEMP_ENV_DIR,
   startFakeProcess,
   stopFakeProcess,
-  cleanupTempEnv,
-  normalizeExeName
+  cleanupTempEnv
 };
