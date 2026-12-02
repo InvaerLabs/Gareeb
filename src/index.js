@@ -13,121 +13,189 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const readline = require('readline');
-const pkg = require('../package.json');
 const {
+  GAREEB_DIR,
   startFakeProcess,
   stopFakeProcess,
-  cleanupTempEnv,
-  normalizeExeName
+  cleanupTempEnv
 } = require('./pathSpoofer');
 
-const DEFAULT_DB_PATH = path.join(__dirname, '..', 'database', 'games.json');
-const USER_DATA_DIR = path.join(os.homedir(), '.gareeb');
-const CUSTOM_DB_PATH = path.join(USER_DATA_DIR, 'games.json');
+const pkg = require('../package.json');
+const DEFAULT_GAMES_PATH = path.join(__dirname, '..', 'games.json');
+const USER_GAMES_PATH = path.join(GAREEB_DIR, 'games.json');
 
 function loadGames() {
   let defaultGames = {};
-  let customGames = {};
+  let userGames = {};
 
-  try {
-    defaultGames = JSON.parse(fs.readFileSync(DEFAULT_DB_PATH, 'utf8'));
-  } catch (err) {
-    console.error(`[!] Failed to load built-in database: ${err.message}`);
-    process.exit(1);
-  }
-
-  if (fs.existsSync(CUSTOM_DB_PATH)) {
+  if (fs.existsSync(DEFAULT_GAMES_PATH)) {
     try {
-      customGames = JSON.parse(fs.readFileSync(CUSTOM_DB_PATH, 'utf8'));
+      defaultGames = JSON.parse(fs.readFileSync(DEFAULT_GAMES_PATH, 'utf8'));
     } catch (err) {
-      console.warn(`[!] Warning: Could not read custom games file: ${err.message}`);
+      console.error(`[!] Failed to parse bundled games.json: ${err.message}`);
     }
   }
 
-  return { ...defaultGames, ...customGames };
-}
-
-function saveCustomGame(key, gameEntry) {
-  fs.mkdirSync(USER_DATA_DIR, { recursive: true });
-
-  let existing = {};
-  if (fs.existsSync(CUSTOM_DB_PATH)) {
+  if (fs.existsSync(USER_GAMES_PATH)) {
     try {
-      existing = JSON.parse(fs.readFileSync(CUSTOM_DB_PATH, 'utf8'));
-    } catch (_) {
-      existing = {};
+      userGames = JSON.parse(fs.readFileSync(USER_GAMES_PATH, 'utf8'));
+    } catch (err) {
+      console.error(`[!] Failed to parse user games.json (${USER_GAMES_PATH}): ${err.message}`);
     }
   }
 
-  existing[key] = gameEntry;
-  fs.writeFileSync(CUSTOM_DB_PATH, JSON.stringify(existing, null, 2), 'utf8');
+  return { ...defaultGames, ...userGames };
 }
 
-function askQuestion(rl, promptText) {
-  return new Promise((resolve) => {
-    rl.question(promptText, (answer) => resolve(answer.trim()));
-  });
-}
-
-function parseDuration(args) {
-  const timeIndex = args.findIndex((arg) => arg === '-t' || arg === '--time');
-  if (timeIndex === -1) return null;
-
-  const rawValue = args[timeIndex + 1];
-  const minutes = Number(rawValue);
-
-  if (!rawValue || Number.isNaN(minutes) || minutes <= 0) {
-    console.error('[!] Error: Please provide a valid positive number of minutes for -t / --time.');
-    console.log('[*] Example: gareeb -s wwm -t 15');
-    process.exit(1);
-  }
-
-  return minutes;
-}
-
-function showHelp() {
+function printHelp() {
   console.log(`
-=========================================
-      Gareeb | Discord Quest Spoofer     
-=========================================
+Gareeb v${pkg.version} - Lightweight Cross-Platform Discord Quest Spoofer
 
 Usage:
   gareeb [options]
 
 Options:
-  -s, --start <game>   Start spoofing a game using its key
-  -t, --time <mins>    Auto-stop & clean up after specified minutes
-  -c, --custom         Quickly spoof a custom .exe (interactive)
-  -a, --add            Add a new game permanently to your list (interactive)
-  -l, --list           Show all available games
-  --clean              Clean up leftover temp_env files
-  -v, --version        Show current version
-  -h, --help           Show this help menu
+  -s, --spoof <game>        Spoof a game by alias or name (e.g., gareeb -s wwm)
+  -c, --custom <exePath>    Spoof a custom executable path (e.g., "bin/x64/game.exe")
+  -t, --time <minutes>      Auto-stop spoofing after given minutes
+  -l, --list                List available games in the database
+  -f, --filter <query>      Filter game list by starting letter or keyword (with -l)
+  -a, --add                 Add a custom game interactively to ~/.gareeb/games.json
+  -v, --version             Show CLI version
+  -h, --help                Show this help message
 
 Examples:
-  gareeb -s wwm              Start Where Winds Meet until Ctrl+C
-  gareeb -s wwm -t 15        Run Where Winds Meet for 15 minutes, then auto-stop
-  gareeb -c -t 20            Run a custom game for 20 minutes
-  gareeb -a                  Save a new game for future use
+  gareeb -l
+  gareeb -l -f w
+  gareeb -l -f cyber
+  gareeb -s cp2077 -t 15
+  gareeb -c "Engine/Binaries/Win64/Game.exe"
 `);
 }
 
-function showList(games) {
-  const keys = Object.keys(games);
-  console.log('\nAvailable Games:');
-  console.log('-----------------------------------------');
+function printGamesList(games, filterQuery = null) {
+  let entries = Object.entries(games);
 
-  if (keys.length === 0) {
-    console.log('No games found.');
+  if (filterQuery) {
+    const query = filterQuery.toLowerCase();
+    const isSingleChar = query.length === 1;
+
+    entries = entries.filter(([alias, game]) => {
+      const name = (game.name || '').toLowerCase();
+      const key = alias.toLowerCase();
+
+      if (isSingleChar) {
+        return name.startsWith(query) || key.startsWith(query);
+      }
+      return name.includes(query) || key.includes(query);
+    });
+
+    entries.sort(([, a], [, b]) => {
+      const aStarts = (a.name || '').toLowerCase().startsWith(query) ? 0 : 1;
+      const bStarts = (b.name || '').toLowerCase().startsWith(query) ? 0 : 1;
+      if (aStarts !== bStarts) return aStarts - bStarts;
+      return (a.name || '').localeCompare(b.name || '');
+    });
+  }
+
+  if (entries.length === 0) {
+    console.log(
+      filterQuery
+        ? `[!] No games found matching "${filterQuery}".`
+        : '[!] No games available in games.json.'
+    );
     return;
   }
 
-  keys.forEach((key) => {
-    const game = games[key];
-    const pathInfo = game.relativePath ? `${game.relativePath}/` : '';
-    console.log(`  ${key.padEnd(12)} -> ${game.name} (${pathInfo}${game.executable})`);
-  });
+  const header = filterQuery
+    ? `Filtered Games ("${filterQuery}") — ${entries.length} found`
+    : `Available Games — ${entries.length} total`;
+
+  console.log(`\n${header}\n${'='.repeat(header.length)}`);
+  for (const [alias, game] of entries) {
+    console.log(`  ${alias.padEnd(20)} -> ${game.name}`);
+  }
   console.log('');
+}
+
+function resolveGame(games, input) {
+  const query = input.trim().toLowerCase();
+
+  if (games[query]) {
+    return { alias: query, data: games[query] };
+  }
+
+  for (const [alias, data] of Object.entries(games)) {
+    if (alias.toLowerCase() === query || (data.name && data.name.toLowerCase() === query)) {
+      return { alias, data };
+    }
+  }
+
+  for (const [alias, data] of Object.entries(games)) {
+    if (
+      alias.toLowerCase().includes(query) ||
+      (data.name && data.name.toLowerCase().includes(query))
+    ) {
+      return { alias, data };
+    }
+  }
+
+  return null;
+}
+
+function promptQuestion(rl, question) {
+  return new Promise((resolve) => rl.question(question, (answer) => resolve(answer.trim())));
+}
+
+async function addCustomGameInteractive() {
+  const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+  });
+
+  try {
+    console.log('\n[*] Add Custom Game to ~/.gareeb/games.json\n');
+    const alias = (await promptQuestion(rl, 'Short alias (e.g., mygame): ')).toLowerCase();
+    const name = await promptQuestion(rl, 'Display name (e.g., My Awesome Game): ');
+    const fullExePath = await promptQuestion(
+      rl,
+      'Executable path (e.g., bin/x64/game.exe or game.exe): '
+    );
+
+    if (!alias || !name || !fullExePath) {
+      console.error('[!] Error: All fields are required.');
+      process.exit(1);
+    }
+
+    const normalized = fullExePath.replace(/\\/g, '/');
+    const dirName = path.posix.dirname(normalized);
+    const baseName = path.posix.basename(normalized);
+
+    let existingUserGames = {};
+    if (fs.existsSync(USER_GAMES_PATH)) {
+      existingUserGames = JSON.parse(fs.readFileSync(USER_GAMES_PATH, 'utf8'));
+    }
+
+    existingUserGames[alias] = {
+      name,
+      executable: baseName,
+      relativePath: dirName === '.' ? '' : dirName
+    };
+
+    fs.mkdirSync(GAREEB_DIR, { recursive: true });
+    fs.writeFileSync(USER_GAMES_PATH, JSON.stringify(existingUserGames, null, 2), 'utf8');
+
+    console.log(`\n[+] Saved "${name}" (${alias}) to ${USER_GAMES_PATH}`);
+  } finally {
+    rl.close();
+  }
+}
+
+function formatDuration(totalSeconds) {
+  const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+  const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+  const seconds = String(totalSeconds % 60).padStart(2, '0');
+  return `${hours}:${minutes}:${seconds}`;
 }
 
 function runSpoofSession(gameData, label, durationMinutes = null) {
@@ -149,7 +217,27 @@ function runSpoofSession(gameData, label, durationMinutes = null) {
     console.log(`[+] Auto-Stop Timer  : ${durationMinutes} minute(s)`);
   }
 
-  console.log('[*] Keep this open for quest progress. Press Ctrl+C to stop & clean up.\n');
+  const processLabel = path.basename(session.exePath);
+
+  console.log(`
+=========================================
+      Gareeb | Active Process Runner     
+=========================================
+[+] Process Name : ${processLabel}
+[+] Status       : RUNNING (Idle Mode)
+[!] Keep this window open for quest progress.
+[*] Press Ctrl+C or close window to stop.
+`);
+
+  let elapsedSeconds = 0;
+  process.stdout.write(`[Active Time] ${formatDuration(elapsedSeconds)}`);
+
+  const tickerHandle = setInterval(() => {
+    elapsedSeconds += 1;
+    readline.clearLine(process.stdout, 0);
+    readline.cursorTo(process.stdout, 0);
+    process.stdout.write(`[Active Time] ${formatDuration(elapsedSeconds)}`);
+  }, 1000);
 
   let isShuttingDown = false;
   let timerHandle = null;
@@ -158,7 +246,9 @@ function runSpoofSession(gameData, label, durationMinutes = null) {
     if (isShuttingDown) return;
     isShuttingDown = true;
 
+    clearInterval(tickerHandle);
     if (timerHandle) clearTimeout(timerHandle);
+
     console.log(`\n[*] ${reason}. Stopping process and cleaning up...`);
     stopFakeProcess(session.pid);
     cleanupTempEnv();
@@ -174,191 +264,112 @@ function runSpoofSession(gameData, label, durationMinutes = null) {
 
   process.on('SIGINT', () => shutdown('Interrupted by user'));
   process.on('SIGTERM', () => shutdown('Terminated'));
-
-  setInterval(() => {}, 1 << 30);
-}
-
-async function handleCustomSpoof(durationMinutes) {
-  const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
-  });
-
-  console.log('\n--- Quick Custom Game Spoof ---');
-  console.log('Answer a few simple questions (press Enter to skip optional ones):\n');
-
-  const rawExe = await askQuestion(rl, '1. Executable name (e.g. Valorant.exe or Valorant): ');
-  if (!rawExe) {
-    console.log('[!] Executable name is required. Cancelled.');
-    rl.close();
-    process.exit(1);
-  }
-
-  const relativePath = await askQuestion(
-    rl,
-    '2. Sub-folder path if needed (e.g. Binaries/Win64) [Optional]: '
-  );
-  const rawArgs = await askQuestion(
-    rl,
-    '3. Launch arguments if any (space separated) [Optional]: '
-  );
-
-  let finalDuration = durationMinutes;
-  if (!finalDuration) {
-    const rawTime = await askQuestion(
-      rl,
-      '4. Auto-stop timer in minutes (e.g. 15) [Optional - leave blank for unlimited]: '
-    );
-    if (rawTime) {
-      const mins = Number(rawTime);
-      if (Number.isNaN(mins) || mins <= 0) {
-        console.log('[!] Invalid time entered. Cancelled.');
-        rl.close();
-        process.exit(1);
-      }
-      finalDuration = mins;
-    }
-  }
-
-  rl.close();
-
-  const exeName = normalizeExeName(rawExe);
-  const argumentsList = rawArgs ? rawArgs.split(/\s+/) : [];
-
-  runSpoofSession(
-    {
-      name: exeName,
-      executable: exeName,
-      relativePath: relativePath || '',
-      arguments: argumentsList
-    },
-    `${exeName} (Custom)`,
-    finalDuration
-  );
-}
-
-async function handleAddGame(existingGames) {
-  const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
-  });
-
-  console.log('\n--- Add a New Game to Gareeb ---');
-  console.log('Fill in the details below so you can run it anytime with "gareeb -s <key>":\n');
-
-  const rawKey = await askQuestion(rl, '1. Short key to launch (e.g. val, cs2, hsr): ');
-  const key = rawKey.toLowerCase().replace(/\s+/g, '_');
-
-  if (!key) {
-    console.log('[!] Game key cannot be empty. Cancelled.');
-    rl.close();
-    process.exit(1);
-  }
-
-  if (existingGames[key]) {
-    const overwrite = await askQuestion(
-      rl,
-      `[?] "${key}" already exists (${existingGames[key].name}). Overwrite? (y/N): `
-    );
-    if (overwrite.toLowerCase() !== 'y') {
-      console.log('[*] Cancelled.');
-      rl.close();
-      process.exit(0);
-    }
-  }
-
-  const name = await askQuestion(rl, '2. Full game name (e.g. Valorant): ');
-  const rawExe = await askQuestion(rl, '3. Executable file name (e.g. VALORANT-Win64-Shipping.exe): ');
-
-  if (!name || !rawExe) {
-    console.log('[!] Both game name and executable are required. Cancelled.');
-    rl.close();
-    process.exit(1);
-  }
-
-  const relativePath = await askQuestion(
-    rl,
-    '4. Sub-folder path if required (e.g. ShooterGame/Binaries/Win64) [Optional]: '
-  );
-  const rawArgs = await askQuestion(
-    rl,
-    '5. Launch arguments if any [Optional]: '
-  );
-
-  rl.close();
-
-  const exeName = normalizeExeName(rawExe);
-  const newEntry = {
-    name,
-    executable: exeName,
-    relativePath: relativePath || '',
-    arguments: rawArgs ? rawArgs.split(/\s+/) : []
-  };
-
-  saveCustomGame(key, newEntry);
-  console.log(`\n[+] Saved "${name}" successfully!`);
-  console.log(`[*] You can now start it anytime using: gareeb -s ${key}\n`);
 }
 
 async function main() {
   const args = process.argv.slice(2);
 
-  if (args.length === 0 || args.includes('-h') || args.includes('-help') || args.includes('--help')) {
-    showHelp();
+  if (args.length === 0 || args.includes('-h') || args.includes('--help')) {
+    printHelp();
     process.exit(0);
   }
 
   if (args.includes('-v') || args.includes('--version')) {
-    console.log(`gareeb v${pkg.version}`);
+    console.log(`v${pkg.version}`);
     process.exit(0);
   }
 
-  if (args.includes('--clean')) {
-    cleanupTempEnv();
+  let listMode = false;
+  let addMode = false;
+  let filterQuery = null;
+  let spoofTarget = null;
+  let customTarget = null;
+  let durationMinutes = null;
+
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+
+    if (arg === '-l' || arg === '--list') {
+      listMode = true;
+    } else if (arg === '-a' || arg === '--add') {
+      addMode = true;
+    } else if (arg === '-f' || arg === '--filter') {
+      if (i + 1 >= args.length || args[i + 1].startsWith('-')) {
+        console.error('[!] Error: Please provide a letter or keyword after -f / --filter.');
+        process.exit(1);
+      }
+      filterQuery = args[++i].trim();
+    } else if (arg === '-s' || arg === '--spoof') {
+      if (i + 1 >= args.length || args[i + 1].startsWith('-')) {
+        console.error('[!] Error: Please provide a game alias or name after -s / --spoof.');
+        process.exit(1);
+      }
+      spoofTarget = args[++i];
+    } else if (arg === '-c' || arg === '--custom') {
+      if (i + 1 >= args.length || args[i + 1].startsWith('-')) {
+        console.error('[!] Error: Please provide an executable path after -c / --custom.');
+        process.exit(1);
+      }
+      customTarget = args[++i];
+    } else if (arg === '-t' || arg === '--time') {
+      if (i + 1 >= args.length) {
+        console.error('[!] Error: Please provide duration in minutes after -t / --time.');
+        process.exit(1);
+      }
+      const parsed = Number(args[++i]);
+      if (!Number.isFinite(parsed) || parsed <= 0) {
+        console.error('[!] Error: Timer must be a positive number of minutes.');
+        process.exit(1);
+      }
+      durationMinutes = parsed;
+    } else {
+      console.error(`[!] Unknown option: ${arg}`);
+      printHelp();
+      process.exit(1);
+    }
+  }
+
+  if (addMode) {
+    await addCustomGameInteractive();
     process.exit(0);
   }
 
   const games = loadGames();
 
-  if (args.includes('-l') || args.includes('-list') || args.includes('--list')) {
-    showList(games);
+  if (listMode) {
+    printGamesList(games, filterQuery);
     process.exit(0);
   }
 
-  const durationMinutes = parseDuration(args);
-
-  if (args.includes('-c') || args.includes('--custom')) {
-    await handleCustomSpoof(durationMinutes);
+  if (spoofTarget) {
+    const matched = resolveGame(games, spoofTarget);
+    if (!matched) {
+      console.error(`[!] Game "${spoofTarget}" not found. Use "gareeb -l" to see available games.`);
+      process.exit(1);
+    }
+    runSpoofSession(matched.data, `${matched.data.name} (${matched.alias})`, durationMinutes);
     return;
   }
 
-  if (args.includes('-a') || args.includes('--add')) {
-    await handleAddGame(games);
-    process.exit(0);
-  }
+  if (customTarget) {
+    const normalized = customTarget.replace(/\\/g, '/');
+    const dirName = path.posix.dirname(normalized);
+    const baseName = path.posix.basename(normalized);
 
-  const startIndex = args.findIndex((arg) => arg === '-s' || arg === '--start');
-  if (startIndex !== -1) {
-    const gameKey = args[startIndex + 1];
-    if (!gameKey || gameKey.startsWith('-')) {
-      console.error('[!] Error: Please provide a game key. Example: gareeb -s wwm');
-      process.exit(1);
-    }
+    const customGameData = {
+      name: `Custom (${baseName})`,
+      executable: baseName,
+      relativePath: dirName === '.' ? '' : dirName
+    };
 
-    const selectedGame = games[gameKey.toLowerCase()];
-    if (!selectedGame) {
-      console.error(`[!] Error: Game "${gameKey}" not found.`);
-      console.log('[*] Run "gareeb -list" to see available games, or "gareeb -a" to add one.');
-      process.exit(1);
-    }
-
-    runSpoofSession(selectedGame, `${selectedGame.name} (${gameKey})`, durationMinutes);
+    runSpoofSession(customGameData, customGameData.name, durationMinutes);
     return;
   }
 
-  console.error(`[!] Unknown option: ${args[0]}`);
-  showHelp();
-  process.exit(1);
+  printHelp();
 }
 
-main();
+main().catch((err) => {
+  console.error(`[!] Unexpected error: ${err.message}`);
+  process.exit(1);
+});
