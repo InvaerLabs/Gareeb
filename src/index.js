@@ -21,7 +21,7 @@ const {
 } = require('./pathSpoofer');
 
 const pkg = require('../package.json');
-const DEFAULT_GAMES_PATH = path.join(__dirname, '..', 'games.json');
+const DEFAULT_GAMES_PATH = path.join(__dirname, '..', 'database', 'games.json');
 const USER_GAMES_PATH = path.join(GAREEB_DIR, 'games.json');
 
 function loadGames() {
