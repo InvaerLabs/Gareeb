@@ -58,11 +58,12 @@ gareeb [options]
 | `-c` | `--custom` | Interactively spoof a custom executable without saving | `gareeb -c` |
 | `-a` | `--add` | Interactively add a new game to `~/.gareeb/games.json` | `gareeb -a` |
 | `-l` | `--list` | List all built-in and user-added games | `gareeb -l` |
+| `-f <query>` | `--filter <query>` | Filter game list by first letter or keyword (used with -l) | `gareeb -l -f w / gareeb -l -f cyber` |
 | `--clean` | — | Remove leftover files in `temp_env/` | `gareeb --clean` |
 | `-v` | `--version` | Print the installed version of Gareeb | `gareeb -v` |
 | `-h` | `--help` | Show the help menu | `gareeb -h` |
 
-
+> **Filter tip (`-f` / `--filter`):** Pass a single letter (`a–z`) to match games starting with that character/alias, or pass a keyword to search across game names and short aliases (`gareeb -l -f gta`).
 
 ## Common Examples
 
@@ -130,5 +131,5 @@ For issues, questions, or feature requests, please open an issue on the project 
 
 ---
 
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Last Updated:** December 2026
