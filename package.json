@@ -1,6 +1,6 @@
 {
   "name": "gareeb",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A lightweight process-path spoofer for Discord quests — built for the gareeb.",
   "main": "./src/index.js",
   "bin": {
@@ -25,5 +25,10 @@
     "process"
   ],
   "author": "Invaer Labs",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "repository": {
+  "type": "git",
+  "url": "https://github.com/InvaerLabs/Gareeb.git"
+},
+"homepage": "https://invaerlabs.github.io/Gareeb/"
 }
