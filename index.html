@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gareeb v1.1.0 — Lightweight Cross-Platform Discord Quest Spoofer</title>
+  <meta name="description" content="Gareeb v1.1.0 by InvaerLabs — A zero-bloat, cross-platform CLI tool for Discord quest and game activity spoofing." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            surface: '#0a0a0c',
+            panel: '#111114',
+            borderSubtle: '#1f1f24'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#09090b] text-zinc-200 font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-300">
+
+  <!-- Subtle Top Radial Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(16,185,129,0.12),transparent)]"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <a href="#" class="flex items-center gap-2.5 text-zinc-100 hover:text-white transition-colors">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-xs font-semibold text-emerald-400">
+            &gt;_
+          </span>
+          <span class="font-semibold tracking-tight text-base">Gareeb</span>
+        </a>
+        <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-400">
+          v1.1.0
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#terminal" class="hover:text-zinc-100 transition-colors">Terminal</a>
+        <a href="#commands" class="hover:text-zinc-100 transition-colors">Commands</a>
+        <a href="#database" class="hover:text-zinc-100 transition-colors">Games (131)</a>
+        <a href="#changelog" class="hover:text-zinc-100 transition-colors">Changelog</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a
+          href="https://github.com/InvaerLabs/Gareeb"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-zinc-700/80 bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-100 shadow-sm transition hover:border-zinc-600 hover:bg-zinc-800"
+        >
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 sm:px-6">
+
+    <!-- Hero Section -->
+    <section class="pt-14 pb-16 sm:pt-20 sm:pb-20">
+      <div class="max-w-3xl">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 text-xs text-zinc-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          <span>Open Source CLI by InvaerLabs • Windows &amp; Linux</span>
+        </div>
+
+        <h1 class="text-3xl font-bold tracking-tight text-zinc-100 sm:text-5xl sm:leading-[1.12]">
+          Lightweight Cross-Platform <span class="text-emerald-400">Discord Quest</span> Spoofer
+        </h1>
+
+        <p class="mt-5 text-base leading-relaxed text-zinc-400 sm:text-lg">
+          Complete Discord game quests and simulate game presence without downloading massive game files. Powered by an ultra-minimal <span class="font-mono text-sm text-zinc-200">5-line C++</span> idle binary and a curated database of <span class="text-zinc-200 font-medium">131 verified games</span> with 6-character UIDs.
+        </p>
+
+        <!-- Quick Stats Strip -->
+        <div class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/50 px-3.5 py-2.5">
+            <div class="font-mono text-sm font-semibold text-emerald-400">131</div>
+            <div class="text-xs text-zinc-400">Verified Games</div>
+          </div>
+          <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/50 px-3.5 py-2.5">
+            <div class="font-mono text-sm font-semibold text-zinc-100">&le; 6 Chars</div>
+            <div class="text-xs text-zinc-400">Easy to Remember</div>
+          </div>
+          <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/50 px-3.5 py-2.5">
+            <div class="font-mono text-sm font-semibold text-zinc-100">~15 KB</div>
+            <div class="text-xs text-zinc-400">Super Lightweight dummy binary</div>
+          </div>
+          <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/50 px-3.5 py-2.5">
+            <div class="font-mono text-sm font-semibold text-zinc-100">Win32 &amp; Linux</div>
+            <div class="text-xs text-zinc-400">Cross-Platform</div>
+          </div>
+        </div>
+
+        <!-- Install & Quick Action Bar -->
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="flex items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/90 px-4 py-3 font-mono text-xs sm:text-sm text-zinc-200">
+            <div class="flex items-center gap-2.5 overflow-x-auto">
+              <span class="select-none text-emerald-400">$</span>
+              <code id="installCmd">npm install -g gareeb</code>
+            </div>
+            <button
+              type="button"
+              data-copy="npm install -g gareeb"
+              class="copy-btn shrink-0 rounded-lg border border-zinc-700/80 bg-zinc-800/80 px-2.5 py-1.5 text-xs font-sans font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white"
+              title="Copy install command"
+            >
+              Copy
+            </button>
+          </div>
+
+          <a
+            href="https://github.com/InvaerLabs/Gareeb"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400"
+          >
+            <span>View on GitHub</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Secondary Quick Run Snippet -->
+        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+          <span>Or run instantly without global install:</span>
+          <button
+            type="button"
+            data-copy="npx gareeb -s gtav"
+            class="copy-btn inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 font-mono text-zinc-300 transition hover:border-zinc-700 hover:text-emerald-300"
+          >
+            <span>npx gareeb -s gtav</span>
+            <span class="text-[10px] text-zinc-500">[copy]</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Live Terminal Preview -->
+      <div id="terminal" class="mt-12 scroll-mt-24 overflow-hidden rounded-2xl border border-zinc-800 bg-[#0d0d10] shadow-2xl shadow-black/60">
+        <!-- Window Top Bar & Preset Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/90 bg-zinc-900/70 px-4 py-3">
+          <div class="flex items-center gap-2">
+            <span class="h-3 w-3 rounded-full bg-zinc-700"></span>
+            <span class="h-3 w-3 rounded-full bg-zinc-700"></span>
+            <span class="h-3 w-3 rounded-full bg-zinc-700"></span>
+            <span class="ml-2 font-mono text-xs text-zinc-500">gareeb — active process runner</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5" id="terminalPresets">
+            <button
+              type="button"
+              data-preset="spoof-gtav"
+              class="preset-btn rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-300 transition"
+            >
+              gareeb -s gtav
+            </button>
+            <button
+              type="button"
+              data-preset="spoof-cs2"
+              class="preset-btn rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1 font-mono text-xs text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-200"
+            >
+              gareeb -s cs2
+            </button>
+            <button
+              type="button"
+              data-preset="spoof-wuwa"
+              class="preset-btn rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1 font-mono text-xs text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-200"
+            >
+              gareeb -s wuwa
+            </button>
+            <button
+              type="button"
+              data-preset="spoof-rivals"
+              class="preset-btn rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1 font-mono text-xs text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-200"
+            >
+              gareeb -s rivals
+            </button>
+            <button
+              type="button"
+              data-preset="spoof-cp2077"
+              class="preset-btn rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1 font-mono text-xs text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-200"
+            >
+              gareeb -s cp2077
+            </button>
+            <button
+              type="button"
+              data-preset="spoof-val"
+              class="preset-btn rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1 font-mono text-xs text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-200"
+            >
+              gareeb -s val
+            </button>
+          </div>
+        </div>
+
+        <!-- Terminal Output Canvas -->
+        <div class="p-4 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed text-zinc-300 overflow-x-auto">
+          <div class="mb-3 flex items-center gap-2 text-zinc-400">
+            <span class="text-emerald-400">user@linux:~$</span>
+            <span id="terminalTypedCmd" class="text-zinc-100 font-medium">gareeb -s gtav -t 15</span>
+          </div>
+          <pre id="terminalOutput" class="whitespace-pre text-zinc-300"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Highlights (Bento Grid) -->
+    <section id="features" class="border-t border-zinc-800/70 py-16">
+      <div class="mb-8">
+        <h2 class="text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">Built for Minimalism &amp; Speed</h2>
+        <p class="mt-1.5 text-sm text-zinc-400">Engineered in v1.1.0 to stay lightweight, permission-safe, and effortless to navigate.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <!-- Card 1 -->
+        <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-6 transition hover:border-zinc-700/80">
+          <div class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 font-mono text-sm text-emerald-400">
+            C++
+          </div>
+          <h3 class="text-base font-semibold text-zinc-100">Super Lightweight Dummy Binary</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+            Replaces bloated dummy apps with a pure 5-line C++ sleep loop (<span class="font-mono text-xs text-zinc-300">dummy.exe</span> / <span class="font-mono text-xs text-zinc-300">dummy_linux</span>), consuming virtually zero CPU and RAM while Discord tracks activity.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-6 transition hover:border-zinc-700/80">
+          <div class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 font-mono text-sm text-emerald-400">
+            131
+          </div>
+          <h3 class="text-base font-semibold text-zinc-100">131 Verified Games &amp; 6-Char UIDs</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+            Organized inside <span class="font-mono text-xs text-zinc-300">database/games.json</span> with memorable short UIDs capped at 6 characters (<span class="font-mono text-xs text-zinc-300">gtav</span>, <span class="font-mono text-xs text-zinc-300">cp2077</span>, <span class="font-mono text-xs text-zinc-300">wuwa</span>, <span class="font-mono text-xs text-zinc-300">rivals</span>, <span class="font-mono text-xs text-zinc-300">zzz</span>).
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-6 transition hover:border-zinc-700/80">
+          <div class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 font-mono text-sm text-emerald-400">
+            -f
+          </div>
+          <h3 class="text-base font-semibold text-zinc-100">Smart CLI List Filtering</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+            Avoid terminal clutter when browsing 131 titles. Pass <span class="font-mono text-xs text-zinc-300">-f &lt;a-z|keyword&gt;</span> alongside <span class="font-mono text-xs text-zinc-300">-l</span> to filter games by starting character or keyword immediately.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-6 transition hover:border-zinc-700/80">
+          <div class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 font-mono text-sm text-emerald-400">
+            OS
+          </div>
+          <h3 class="text-base font-semibold text-zinc-100">Cross-Platform &amp; Permission-Safe</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+            Resolves <span class="font-mono text-xs text-zinc-300">win32</span> and <span class="font-mono text-xs text-zinc-300">linux</span> paths via <span class="font-mono text-xs text-zinc-300">osExecutables</span> inside an isolated <span class="font-mono text-xs text-zinc-300">~/.gareeb/temp_env</span> directory with automatic cleanup on exit.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLI Command Reference Table & Quick Recipes -->
+    <section id="commands" class="scroll-mt-20 border-t border-zinc-800/70 py-16">
+      <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <h2 class="text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">CLI Command Reference</h2>
+          <p class="mt-1.5 text-sm text-zinc-400">All flags and options supported by Gareeb v1.1.0. Click any example to copy.</p>
+        </div>
+        <span class="self-start rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-1 font-mono text-xs text-zinc-400 sm:self-auto">
+          Usage: <span class="text-zinc-200">gareeb [options]</span>
+        </span>
+      </div>
+
+      <!-- Structured 5-Column Command Table -->
+      <div class="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/30 shadow-lg shadow-black/20">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[720px] border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-zinc-800 bg-zinc-900/90 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                <th class="w-20 px-4 py-3.5">Flag</th>
+                <th class="w-28 px-4 py-3.5">Alias</th>
+                <th class="w-28 px-4 py-3.5">Argument</th>
+                <th class="px-4 py-3.5">Description</th>
+                <th class="w-60 px-4 py-3.5 text-right">Example</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-800/70 text-zinc-300">
+              <!-- Row 1: -l -->
+              <tr class="transition-colors hover:bg-zinc-900/50">
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <span class="inline-flex rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-400">-l</span>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-zinc-300">--list</td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-zinc-500">—</td>
+                <td class="px-4 py-3.5 text-xs sm:text-sm text-zinc-300">
+                  List all 131 available games from <code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-400">database/games.json</code>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 text-right">
+                  <button
+                    type="button"
+                    data-copy="gareeb -l"
+                    class="copy-btn inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/90 px-2.5 py-1.5 font-mono text-xs text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+                    title="Copy command"
+                  >
+                    <span>gareeb -l</span>
+                    <svg class="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 2: -f -->
+              <tr class="transition-colors hover:bg-zinc-900/50">
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <span class="inline-flex rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-400">-f</span>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-zinc-300">--filter</td>
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <span class="rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-[11px] text-amber-300/90">&lt;query&gt;</span>
+                </td>
+                <td class="px-4 py-3.5 text-xs sm:text-sm text-zinc-300">
+                  Filter game list by starting character (<code class="font-mono text-xs text-zinc-400">a–z</code>) or keyword (used with <code class="font-mono text-xs text-zinc-400">-l</code>)
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 text-right">
+                  <button
+                    type="button"
+                    data-copy="gareeb -l -f w"
+                    class="copy-btn inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/90 px-2.5 py-1.5 font-mono text-xs text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+                    title="Copy command"
+                  >
+                    <span>gareeb -l -f w</span>
+                    <svg class="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 3: -s -->
+              <tr class="transition-colors hover:bg-zinc-900/50">
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <span class="inline-flex rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-400">-s</span>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-zinc-300">--spoof</td>
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <span class="rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-[11px] text-amber-300/90">&lt;game&gt;</span>
+                </td>
+                <td class="px-4 py-3.5 text-xs sm:text-sm text-zinc-300">
+                  Spoof a game by short UID (max 6 chars) or full game name
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 text-right">
+                  <button
+                    type="button"
+                    data-copy="gareeb -s gtav"
+                    class="copy-btn inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/90 px-2.5 py-1.5 font-mono text-xs text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+                    title="Copy command"
+                  >
+                    <span>gareeb -s gtav</span>
+                    <svg class="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 4: -c -->
+              <tr class="transition-colors hover:bg-zinc-900/50">
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <span class="inline-flex rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-400">-c</span>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-zinc-300">--custom</td>
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <span class="rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-[11px] text-amber-300/90">&lt;path&gt;</span>
+                </td>
+                <td class="px-4 py-3.5 text-xs sm:text-sm text-zinc-300">
+                  Spoof a custom relative executable path
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 text-right">
+                  <button
+                    type="button"
+                    data-copy='gareeb -c "bin/x64/game.exe"'
+                    class="copy-btn inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/90 px-2.5 py-1.5 font-mono text-xs text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+                    title="Copy command"
+                  >
+                    <span>gareeb -c "bin/x64/game.exe"</span>
+                    <svg class="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 5: -t -->
+              <tr class="transition-colors hover:bg-zinc-900/50">
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <span class="inline-flex rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-400">-t</span>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-zinc-300">--time</td>
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <span class="rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-[11px] text-amber-300/90">&lt;minutes&gt;</span>
+                </td>
+                <td class="px-4 py-3.5 text-xs sm:text-sm text-zinc-300">
+                  Auto-stop active spoofing session after specified minutes
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 text-right">
+                  <button
+                    type="button"
+                    data-copy="gareeb -s wuwa -t 15"
+                    class="copy-btn inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/90 px-2.5 py-1.5 font-mono text-xs text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+                    title="Copy command"
+                  >
+                    <span>gareeb -s wuwa -t 15</span>
+                    <svg class="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 6: -a -->
+              <tr class="transition-colors hover:bg-zinc-900/50">
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <span class="inline-flex rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-400">-a</span>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-zinc-300">--add</td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-zinc-500">—</td>
+                <td class="px-4 py-3.5 text-xs sm:text-sm text-zinc-300">
+                  Interactively add a custom game entry to <code class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-400">~/.gareeb/games.json</code>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 text-right">
+                  <button
+                    type="button"
+                    data-copy="gareeb -a"
+                    class="copy-btn inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/90 px-2.5 py-1.5 font-mono text-xs text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+                    title="Copy command"
+                  >
+                    <span>gareeb -a</span>
+                    <svg class="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 7: -v -->
+              <tr class="transition-colors hover:bg-zinc-900/50">
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <span class="inline-flex rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-400">-v</span>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-zinc-300">--version</td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-zinc-500">—</td>
+                <td class="px-4 py-3.5 text-xs sm:text-sm text-zinc-300">
+                  Display current Gareeb CLI version
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 text-right">
+                  <button
+                    type="button"
+                    data-copy="gareeb -v"
+                    class="copy-btn inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/90 px-2.5 py-1.5 font-mono text-xs text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+                    title="Copy command"
+                  >
+                    <span>gareeb -v</span>
+                    <svg class="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 8: -h -->
+              <tr class="transition-colors hover:bg-zinc-900/50">
+                <td class="whitespace-nowrap px-4 py-3.5">
+                  <span class="inline-flex rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-400">-h</span>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-zinc-300">--help</td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-zinc-500">—</td>
+                <td class="px-4 py-3.5 text-xs sm:text-sm text-zinc-300">
+                  Display help menu and command usage information
+                </td>
+                <td class="whitespace-nowrap px-4 py-3.5 text-right">
+                  <button
+                    type="button"
+                    data-copy="gareeb -h"
+                    class="copy-btn inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/90 px-2.5 py-1.5 font-mono text-xs text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+                    title="Copy command"
+                  >
+                    <span>gareeb -h</span>
+                    <svg class="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick Usage Recipe Cards -->
+      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <!-- Recipe 1 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-5 transition hover:border-zinc-700/80">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-zinc-100">Search &amp; Filter Games</span>
+              <span class="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] text-emerald-400">List</span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+              Filter by starting letter or keyword across all 131 titles.
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-950/90 px-3 py-2 font-mono text-xs text-zinc-200">
+            <code class="truncate">$ gareeb -l -f gta</code>
+            <button
+              type="button"
+              data-copy="gareeb -l -f gta"
+              class="copy-btn recipe-copy-btn shrink-0 rounded-md border border-zinc-800 bg-zinc-900 px-2 py-1 font-sans text-[11px] font-medium text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Recipe 2 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-5 transition hover:border-zinc-700/80">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-zinc-100">Timed Quest Spoofing</span>
+              <span class="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] text-emerald-400">Auto-Stop</span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+              Auto-kills dummy process &amp; cleans <code class="font-mono text-[11px] text-zinc-300">~/.gareeb/temp_env</code> after 15m.
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-950/90 px-3 py-2 font-mono text-xs text-zinc-200">
+            <code class="truncate">$ gareeb -s cp2077 -t 15</code>
+            <button
+              type="button"
+              data-copy="gareeb -s cp2077 -t 15"
+              class="copy-btn recipe-copy-btn shrink-0 rounded-md border border-zinc-800 bg-zinc-900 px-2 py-1 font-sans text-[11px] font-medium text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Recipe 3 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-5 transition hover:border-zinc-700/80">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-zinc-100">Custom Executable Path</span>
+              <span class="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] text-emerald-400">Custom</span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+              Run any custom relative path without editing JSON.
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-950/90 px-3 py-2 font-mono text-xs text-zinc-200">
+            <code class="truncate">$ gareeb -c "x64/game.exe"</code>
+            <button
+              type="button"
+              data-copy='gareeb -c "x64/game.exe"'
+              class="copy-btn recipe-copy-btn shrink-0 rounded-md border border-zinc-800 bg-zinc-900 px-2 py-1 font-sans text-[11px] font-medium text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-300"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Full Games Database Explorer (131 Titles) -->
+    <section id="database" class="scroll-mt-20 border-t border-zinc-800/70 py-16">
+      <div class="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 class="text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">Explore Games Database</h2>
+            <span class="rounded-md border border-zinc-800 bg-zinc-900 px-2 py-0.5 font-mono text-xs text-zinc-400">database/games.json</span>
+          </div>
+          <p class="mt-1.5 text-sm text-zinc-400">
+            Browse all <strong class="font-medium text-zinc-200">131 embedded titles</strong>. Filter with single-letter prefixes (<code class="font-mono text-xs text-emerald-400">w</code>, <code class="font-mono text-xs text-emerald-400">c</code>) or keywords, and click any game to copy its spoof command.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+          <div class="relative w-full sm:w-64">
+            <input
+              id="uidSearchInput"
+              type="text"
+              placeholder="Filter: e.g. w, gta, .exe..."
+              class="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 px-3.5 py-2 font-mono text-xs text-zinc-200 placeholder-zinc-500 focus:border-emerald-500/50 focus:outline-none"
+            />
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="toggleRawJsonBtn"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900/90 px-3 py-2 font-mono text-xs text-zinc-300 transition hover:border-zinc-700 hover:text-white"
+            >
+              <span>{ } View Raw JSON</span>
+            </button>
+            <button
+              type="button"
+              id="copyRawJsonBtn"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 font-mono text-xs text-emerald-300 transition hover:bg-emerald-500/20"
+            >
+              <span>Copy JSON</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Alphabet & Digit Filter Pills -->
+      <div class="mb-4 flex flex-wrap items-center gap-1.5" id="letterFilterBar"></div>
+
+      <!-- Result Counter & Reset -->
+      <div class="mb-4 flex items-center justify-between text-xs">
+        <span id="gamesCountLabel" class="font-mono text-zinc-400">Showing 131 of 131 games</span>
+        <button
+          type="button"
+          id="resetFilterBtn"
+          class="hidden font-mono text-emerald-400 hover:text-emerald-300 transition-colors"
+        >
+          Clear filter &times;
+        </button>
+      </div>
+
+      <!-- Filtered Grid -->
+      <div id="gamesGrid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <p id="emptyGamesMsg" class="hidden rounded-xl border border-zinc-800/80 bg-zinc-900/40 py-10 text-center font-mono text-xs text-zinc-500">
+        No matching games found in database/games.json for that query.
+      </p>
+    </section>
+
+    <!-- Raw JSON Modal Drawer -->
+    <div
+      id="rawJsonModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="rawJsonModalTitle"
+    >
+      <div class="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-[#0d0d10] shadow-2xl">
+        <div class="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/80 px-4 py-3">
+          <div class="flex items-center gap-2.5">
+            <span id="rawJsonModalTitle" class="font-mono text-xs font-semibold text-zinc-200">database/games.json</span>
+            <span class="rounded border border-zinc-700/80 bg-zinc-800 px-2 py-0.5 font-mono text-[11px] text-zinc-400">131 entries</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="modalCopyJsonBtn"
+              class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-300 transition hover:bg-emerald-500/20"
+            >
+              Copy All
+            </button>
+            <button
+              type="button"
+              id="closeRawJsonBtn"
+              class="rounded-lg border border-zinc-700/80 bg-zinc-800 px-2.5 py-1 font-mono text-xs text-zinc-300 transition hover:bg-zinc-700 hover:text-white"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+        <pre id="rawJsonPre" class="flex-1 overflow-auto p-4 font-mono text-xs leading-relaxed text-zinc-300"></pre>
+      </div>
+    </div>
+
+    <!-- Changelog Section -->
+    <section id="changelog" class="scroll-mt-20 border-t border-zinc-800/70 py-16">
+      <div class="mb-8">
+        <h2 class="text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">Release Changelog</h2>
+        <p class="mt-1.5 text-sm text-zinc-400">Evolution of Gareeb from initial release to v1.1.0.</p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- v1.1.0 -->
+        <div class="rounded-2xl border border-emerald-500/30 bg-zinc-900/50 p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-base font-semibold text-zinc-100">v1.1.0</span>
+              <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-400">Latest</span>
+            </div>
+            <span class="font-mono text-xs text-zinc-500">2026-12-02</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-zinc-300">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+              <span><strong>Dedicated Database &amp; 131 Titles:</strong> Moved games database to <code class="font-mono text-xs text-zinc-400">database/games.json</code> with 131 verified titles (GTA V, EVE Online, Roblox, Baldur's Gate 3, Call of Duty: Warzone, EA SPORTS FC 25/26, Overwatch 2, Path of Exile 2, Hollow Knight: Silksong, Zenless Zone Zero, and more).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+              <span><strong>Max 6-Character UIDs:</strong> Standardized all game aliases to 6 characters or fewer for rapid CLI execution.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+              <span><strong>CLI Filtering (<code class="font-mono text-xs text-emerald-300">-f / --filter</code>):</strong> Filter game lists by starting character or keyword.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+              <span><strong>Active Process Runner UI &amp; 5-Line C++ Binary:</strong> Added live <code class="font-mono text-xs text-zinc-400">[Active Time] HH:MM:SS</code> tracking and an ultra-minimal 5-line C++ idle binary.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- v1.0.1 -->
+        <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/30 p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-base font-semibold text-zinc-200">v1.0.1</span>
+            <span class="font-mono text-xs text-zinc-500">2026-12-01</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-zinc-400">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-600"></span>
+              <span>Resolved global npm <code class="font-mono text-xs text-zinc-300">EACCES</code> permission issues by relocating runtime files to <code class="font-mono text-xs text-zinc-300">~/.gareeb/temp_env</code> and <code class="font-mono text-xs text-zinc-300">~/.gareeb/games.json</code>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-600"></span>
+              <span>Improved graceful process cleanup on <code class="font-mono text-xs text-zinc-300">SIGINT</code>, <code class="font-mono text-xs text-zinc-300">SIGTERM</code>, and timer completion.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- v1.0.0 -->
+        <div class="rounded-2xl border border-zinc-800/90 bg-zinc-900/30 p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-base font-semibold text-zinc-200">v1.0.0</span>
+            <span class="font-mono text-xs text-zinc-500">2026-12-01</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-zinc-400">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-600"></span>
+              <span>Initial cross-platform CLI release with <code class="font-mono text-xs text-zinc-300">-s</code> (spoof), <code class="font-mono text-xs text-zinc-300">-c</code> (custom path), <code class="font-mono text-xs text-zinc-300">-t</code> (timer), <code class="font-mono text-xs text-zinc-300">-l</code> (list), and <code class="font-mono text-xs text-zinc-300">-a</code> (add custom game).</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-zinc-800/80 py-10">
+    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 text-xs text-zinc-500 sm:flex-row sm:px-6">
+      <div class="flex flex-wrap items-center gap-2">
+        <span>Built by <strong class="font-medium text-zinc-300">InvaerLabs</strong></span>
+        <span>&bull;</span>
+        <span class="font-mono">Apache 2.0 License</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a
+          href="https://github.com/InvaerLabs/Gareeb"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-zinc-400 transition hover:text-emerald-400"
+        >
+          github.com/InvaerLabs/Gareeb
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Copy Toast Notification -->
+  <div
+    id="copyToast"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-3 opacity-0 rounded-xl border border-emerald-500/30 bg-zinc-900/95 px-4 py-2.5 font-mono text-xs text-emerald-300 shadow-xl transition-all duration-200"
+  >
+    Copied to clipboard!
+  </div>
+
+  <script>
+    // Complete embedded database/games.json (131 verified titles, max 6-char UIDs)
+    const GAMES_DB = {
+      "7dayst": {
+        "name": "7 Days to Die",
+        "executable": "7daystodie.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "7daystodie.exe", "relativePath": "" }
+        }
+      },
+      "among": {
+        "name": "Among Us",
+        "executable": "among us.exe",
+        "relativePath": "among us - tou",
+        "osExecutables": {
+          "win32": { "executable": "among us.exe", "relativePath": "among us - tou" }
+        }
+      },
+      "apex": {
+        "name": "Apex Legends",
+        "executable": "r5apex.exe",
+        "relativePath": "apex legends",
+        "osExecutables": {
+          "win32": { "executable": "r5apex.exe", "relativePath": "apex legends" }
+        }
+      },
+      "ark": {
+        "name": "ARK: Survival Evolved",
+        "executable": "shootergame.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "shootergame.exe", "relativePath": "" }
+        }
+      },
+      "arma3": {
+        "name": "Arma 3",
+        "executable": "arma3.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "arma3.exe", "relativePath": "" }
+        }
+      },
+      "bg3": {
+        "name": "Baldur's Gate 3",
+        "executable": "bg3.exe",
+        "relativePath": "bin",
+        "osExecutables": {
+          "win32": { "executable": "bg3.exe", "relativePath": "bin" }
+        }
+      },
+      "bf1": {
+        "name": "Battlefield 1",
+        "executable": "bf1.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "bf1.exe", "relativePath": "" }
+        }
+      },
+      "bf4": {
+        "name": "Battlefield 4",
+        "executable": "bf4cte.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "bf4cte.exe", "relativePath": "" }
+        }
+      },
+      "bsquad": {
+        "name": "Black Squad",
+        "executable": "steamlauncher.exe",
+        "relativePath": "steam/steamapps/common/black squad/binaries/win32",
+        "osExecutables": {
+          "win32": { "executable": "steamlauncher.exe", "relativePath": "steam/steamapps/common/black squad/binaries/win32" }
+        }
+      },
+      "bns": {
+        "name": "Blade & Soul",
+        "executable": "playbns.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "playbns.exe", "relativePath": "" }
+        }
+      },
+      "brawl": {
+        "name": "Brawlhalla",
+        "executable": "brawlhallagame.exe",
+        "relativePath": "brawlhalla",
+        "osExecutables": {
+          "win32": { "executable": "brawlhallagame.exe", "relativePath": "brawlhalla" }
+        }
+      },
+      "btour": {
+        "name": "Business Tour - Online Multiplayer Board Game",
+        "executable": "businesstour.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "businesstour.exe", "relativePath": "" }
+        }
+      },
+      "bo3": {
+        "name": "Call of Duty: Black Ops III",
+        "executable": "blackops3.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "blackops3.exe", "relativePath": "" }
+        }
+      },
+      "codwz": {
+        "name": "Call of Duty: Warzone",
+        "executable": "cod.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "cod.exe", "relativePath": "" }
+        }
+      },
+      "celest": {
+        "name": "Celeste",
+        "executable": "celeste.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "celeste.exe", "relativePath": "" }
+        }
+      },
+      "csky": {
+        "name": "Cities: Skylines",
+        "executable": "cities.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "cities.exe", "relativePath": "" }
+        }
+      },
+      "cwarn": {
+        "name": "Content Warning",
+        "executable": "content warning.exe",
+        "relativePath": "content warning",
+        "osExecutables": {
+          "win32": { "executable": "content warning.exe", "relativePath": "content warning" }
+        }
+      },
+      "cs2": {
+        "name": "Counter-Strike 2",
+        "executable": "cs2.exe",
+        "relativePath": "win64",
+        "osExecutables": {
+          "win32": { "executable": "cs2.exe", "relativePath": "win64" }
+        }
+      },
+      "csgo": {
+        "name": "Counter-Strike: Global Offensive",
+        "executable": "csgo.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "csgo.exe", "relativePath": "" },
+          "linux": { "executable": "csgo_linux64", "relativePath": "" }
+        }
+      },
+      "css": {
+        "name": "Counter-Strike: Source",
+        "executable": "hl2.exe",
+        "relativePath": "counter-strike source",
+        "osExecutables": {
+          "win32": { "executable": "hl2.exe", "relativePath": "counter-strike source" }
+        }
+      },
+      "cp2077": {
+        "name": "Cyberpunk 2077",
+        "executable": "cyberpunk2077.exe",
+        "relativePath": "x64",
+        "osExecutables": {
+          "win32": { "executable": "cyberpunk2077.exe", "relativePath": "x64" }
+        }
+      },
+      "ds3": {
+        "name": "DARK SOULS III",
+        "executable": "darksoulsiii.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "darksoulsiii.exe", "relativePath": "" }
+        }
+      },
+      "dbd": {
+        "name": "Dead by Daylight",
+        "executable": "deadbydaylight-egs-shipping.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "deadbydaylight-egs-shipping.exe", "relativePath": "" }
+        }
+      },
+      "depth": {
+        "name": "Depth",
+        "executable": "depthgame.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "depthgame.exe", "relativePath": "" }
+        }
+      },
+      "destin": {
+        "name": "Destiny 2",
+        "executable": "destiny2.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "destiny2.exe", "relativePath": "" }
+        }
+      },
+      "d3": {
+        "name": "Diablo III",
+        "executable": "diablo iii.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "diablo iii.exe", "relativePath": "" }
+        }
+      },
+      "dolphi": {
+        "name": "Dolphin",
+        "executable": "dolphin.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "dolphin.exe", "relativePath": "" }
+        }
+      },
+      "dst": {
+        "name": "Don't Starve Together",
+        "executable": "dontstarve_steam.exe",
+        "relativePath": "don't starve together/bin",
+        "osExecutables": {
+          "win32": { "executable": "dontstarve_steam.exe", "relativePath": "don't starve together/bin" }
+        }
+      },
+      "dota2": {
+        "name": "Dota 2",
+        "executable": "dota2.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "dota2.exe", "relativePath": "" }
+        }
+      },
+      "fc25": {
+        "name": "EA SPORTS FC 25",
+        "executable": "fc25.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "fc25.exe", "relativePath": "" }
+        }
+      },
+      "fc26": {
+        "name": "EA SPORTS FC 26",
+        "executable": "fc26.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "fc26.exe", "relativePath": "" }
+        }
+      },
+      "eldenr": {
+        "name": "ELDEN RING",
+        "executable": "eldenring.exe",
+        "relativePath": "game",
+        "osExecutables": {
+          "win32": { "executable": "eldenring.exe", "relativePath": "game" }
+        }
+      },
+      "eu4": {
+        "name": "Europa Universalis IV",
+        "executable": "eu4.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "eu4.exe", "relativePath": "" }
+        }
+      },
+      "eve": {
+        "name": "EVE Online",
+        "executable": "exefile.exe",
+        "relativePath": "tq/bin64",
+        "osExecutables": {
+          "win32": { "executable": "exefile.exe", "relativePath": "tq/bin64" }
+        }
+      },
+      "factor": {
+        "name": "Factorio",
+        "executable": "factorio.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "factorio.exe", "relativePath": "" },
+          "linux": { "executable": "factorio", "relativePath": "" }
+        }
+      },
+      "fo4": {
+        "name": "Fallout 4",
+        "executable": "fallout4.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "fallout4.exe", "relativePath": "" }
+        }
+      },
+      "foshel": {
+        "name": "Fallout Shelter",
+        "executable": "falloutshelter.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "falloutshelter.exe", "relativePath": "" }
+        }
+      },
+      "fonv": {
+        "name": "Fallout: New Vegas",
+        "executable": "falloutnv.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "falloutnv.exe", "relativePath": "" }
+        }
+      },
+      "mistri": {
+        "name": "Fields of Mistria",
+        "executable": "fieldsofmistria.exe",
+        "relativePath": "fields of mistria",
+        "osExecutables": {
+          "win32": { "executable": "fieldsofmistria.exe", "relativePath": "fields of mistria" },
+          "linux": { "executable": "fieldsofmistria", "relativePath": "fields of mistria" }
+        }
+      },
+      "ff14": {
+        "name": "FINAL FANTASY XIV ONLINE",
+        "executable": "ffxiv.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "ffxiv.exe", "relativePath": "" }
+        }
+      },
+      "fortni": {
+        "name": "Fortnite",
+        "executable": "fortniteclient-win64-shipping.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "fortniteclient-win64-shipping.exe", "relativePath": "" }
+        }
+      },
+      "gbeast": {
+        "name": "Gang Beasts",
+        "executable": "gang beasts.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "gang beasts.exe", "relativePath": "" }
+        }
+      },
+      "gmod": {
+        "name": "Garry's Mod",
+        "executable": "gmad.exe",
+        "relativePath": "bin",
+        "osExecutables": {
+          "win32": { "executable": "gmad.exe", "relativePath": "bin" }
+        }
+      },
+      "genshi": {
+        "name": "Genshin Impact",
+        "executable": "genshinimpact.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "genshinimpact.exe", "relativePath": "" }
+        }
+      },
+      "gdash": {
+        "name": "Geometry Dash",
+        "executable": "geometrydash.exe",
+        "relativePath": "geometry dash",
+        "osExecutables": {
+          "win32": { "executable": "geometrydash.exe", "relativePath": "geometry dash" }
+        }
+      },
+      "golfit": {
+        "name": "Golf It!",
+        "executable": "golfit-win64-shipping.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "golfit-win64-shipping.exe", "relativePath": "" }
+        }
+      },
+      "gwyd": {
+        "name": "Golf With Your Friends",
+        "executable": "golf with your friends.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "golf with your friends.exe", "relativePath": "" }
+        }
+      },
+      "gtav": {
+        "name": "Grand Theft Auto V",
+        "executable": "GTA5.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "GTA5.exe", "relativePath": "" }
+        }
+      },
+      "gw2": {
+        "name": "Guild Wars 2",
+        "executable": "gw2-64.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "gw2-64.exe", "relativePath": "" }
+        }
+      },
+      "hades": {
+        "name": "Hades",
+        "executable": "hades.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "hades.exe", "relativePath": "" }
+        }
+      },
+      "hl2": {
+        "name": "Half-Life 2",
+        "executable": "hl2hl2.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "hl2hl2.exe", "relativePath": "" }
+        }
+      },
+      "hstone": {
+        "name": "Hearthstone",
+        "executable": "hearthstone.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "hearthstone.exe", "relativePath": "" }
+        }
+      },
+      "hoi4": {
+        "name": "Hearts of Iron IV",
+        "executable": "hoi4.exe",
+        "relativePath": "hearts of iron iv",
+        "osExecutables": {
+          "win32": { "executable": "hoi4.exe", "relativePath": "hearts of iron iv" },
+          "linux": { "executable": "hoi4", "relativePath": "" }
+        }
+      },
+      "hd2": {
+        "name": "HELLDIVERS 2",
+        "executable": "helldivers2.exe",
+        "relativePath": "bin",
+        "osExecutables": {
+          "win32": { "executable": "helldivers2.exe", "relativePath": "bin" }
+        }
+      },
+      "hots": {
+        "name": "Heroes of the Storm",
+        "executable": "heroesofthestorm.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "heroesofthestorm.exe", "relativePath": "" }
+        }
+      },
+      "hive1": {
+        "name": "HIVESWAP: Act 1",
+        "executable": "hiveswap-act1.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "hiveswap-act1.exe", "relativePath": "" }
+        }
+      },
+      "hk": {
+        "name": "Hollow Knight",
+        "executable": "hollow_knight.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "hollow_knight.exe", "relativePath": "" }
+        }
+      },
+      "silks": {
+        "name": "Hollow Knight: Silksong",
+        "executable": "hollow knight silksong.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "hollow knight silksong.exe", "relativePath": "" }
+        }
+      },
+      "hsr": {
+        "name": "Honkai: Star Rail",
+        "executable": "starrail.exe",
+        "relativePath": "games",
+        "osExecutables": {
+          "win32": { "executable": "starrail.exe", "relativePath": "games" }
+        }
+      },
+      "kf2": {
+        "name": "Killing Floor 2",
+        "executable": "kfgame.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "kfgame.exe", "relativePath": "" }
+        }
+      },
+      "lms": {
+        "name": "Last Man Standing",
+        "executable": "lms.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "lms.exe", "relativePath": "" }
+        }
+      },
+      "lol": {
+        "name": "League of Legends",
+        "executable": "league of legends.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "league of legends.exe", "relativePath": "" }
+        }
+      },
+      "l4d2": {
+        "name": "Left 4 Dead 2",
+        "executable": "l4d2_workshop_manager.exe",
+        "relativePath": "bin",
+        "osExecutables": {
+          "win32": { "executable": "l4d2_workshop_manager.exe", "relativePath": "bin" }
+        }
+      },
+      "lethal": {
+        "name": "Lethal Company",
+        "executable": "lethal company.exe",
+        "relativePath": "lethal company",
+        "osExecutables": {
+          "win32": { "executable": "lethal company.exe", "relativePath": "lethal company" }
+        }
+      },
+      "maple": {
+        "name": "MapleStory",
+        "executable": "maplestory.exe",
+        "relativePath": "maple",
+        "osExecutables": {
+          "win32": { "executable": "maplestory.exe", "relativePath": "maple" }
+        }
+      },
+      "rivals": {
+        "name": "Marvel Rivals",
+        "executable": "marvel.exe",
+        "relativePath": "win64",
+        "osExecutables": {
+          "win32": { "executable": "marvel.exe", "relativePath": "win64" }
+        }
+      },
+      "mc": {
+        "name": "Minecraft",
+        "executable": "minecraft.windows.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "minecraft.windows.exe", "relativePath": "" }
+        }
+      },
+      "mhw": {
+        "name": "Monster Hunter: World",
+        "executable": "monsterhunterworld.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "monsterhunterworld.exe", "relativePath": "" }
+        }
+      },
+      "mbw": {
+        "name": "Mount & Blade: Warband",
+        "executable": "mb_warband.exe",
+        "relativePath": "mountblade warband",
+        "osExecutables": {
+          "win32": { "executable": "mb_warband.exe", "relativePath": "mountblade warband" }
+        }
+      },
+      "move": {
+        "name": "Move or Die",
+        "executable": "love.exe",
+        "relativePath": "move or die/love/win",
+        "osExecutables": {
+          "win32": { "executable": "love.exe", "relativePath": "move or die/love/win" },
+          "linux": { "executable": "love", "relativePath": "move or die/love/linux32" }
+        }
+      },
+      "nms": {
+        "name": "No Man's Sky",
+        "executable": "nms.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "nms.exe", "relativePath": "" }
+        }
+      },
+      "outlas": {
+        "name": "Outlast",
+        "executable": "olgame.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "olgame.exe", "relativePath": "" }
+        }
+      },
+      "ow": {
+        "name": "Overwatch",
+        "executable": "overwatch.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "overwatch.exe", "relativePath": "" }
+        }
+      },
+      "ow2": {
+        "name": "Overwatch 2",
+        "executable": "overwatch.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "overwatch.exe", "relativePath": "" }
+        }
+      },
+      "palwor": {
+        "name": "Palworld",
+        "executable": "palworld-win64-shipping.exe",
+        "relativePath": "win64",
+        "osExecutables": {
+          "win32": { "executable": "palworld-win64-shipping.exe", "relativePath": "win64" }
+        }
+      },
+      "poe": {
+        "name": "Path of Exile",
+        "executable": "pathofexile.exe",
+        "relativePath": "poe",
+        "osExecutables": {
+          "win32": { "executable": "pathofexile.exe", "relativePath": "poe" }
+        }
+      },
+      "poe2": {
+        "name": "Path of Exile 2",
+        "executable": "pathofexile2.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "pathofexile2.exe", "relativePath": "" }
+        }
+      },
+      "phasmo": {
+        "name": "Phasmophobia",
+        "executable": "phasmophobia.exe",
+        "relativePath": "phasmophobia",
+        "osExecutables": {
+          "win32": { "executable": "phasmophobia.exe", "relativePath": "phasmophobia" }
+        }
+      },
+      "portal": {
+        "name": "Portal 2",
+        "executable": "portal2.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "portal2.exe", "relativePath": "" }
+        }
+      },
+      "pj64": {
+        "name": "Project 64",
+        "executable": "project64.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "project64.exe", "relativePath": "" }
+        }
+      },
+      "pubg": {
+        "name": "PUBG: BATTLEGROUNDS",
+        "executable": "tslgame_uc.exe",
+        "relativePath": "win64",
+        "osExecutables": {
+          "win32": { "executable": "tslgame_uc.exe", "relativePath": "win64" }
+        }
+      },
+      "r6": {
+        "name": "Rainbow Six Siege",
+        "executable": "rainbowsix_vulkan.exe",
+        "relativePath": "tom clancy's rainbow six siege",
+        "osExecutables": {
+          "win32": { "executable": "rainbowsix_vulkan.exe", "relativePath": "tom clancy's rainbow six siege" }
+        }
+      },
+      "rdr2": {
+        "name": "Red Dead Redemption 2",
+        "executable": "rdr2.exe",
+        "relativePath": "red dead redemption 2",
+        "osExecutables": {
+          "win32": { "executable": "rdr2.exe", "relativePath": "red dead redemption 2" }
+        }
+      },
+      "rimwor": {
+        "name": "RimWorld",
+        "executable": "rimworld914win.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "rimworld914win.exe", "relativePath": "" }
+        }
+      },
+      "roblox": {
+        "name": "Roblox",
+        "executable": "RobloxPlayerBeta.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "RobloxPlayerBeta.exe", "relativePath": "" }
+        }
+      },
+      "robo": {
+        "name": "Robocraft",
+        "executable": "robocraftclient.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "robocraftclient.exe", "relativePath": "" }
+        }
+      },
+      "rl": {
+        "name": "Rocket League",
+        "executable": "rocketleague.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "rocketleague.exe", "relativePath": "" }
+        }
+      },
+      "rs": {
+        "name": "RuneScape",
+        "executable": "runescape.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "runescape.exe", "relativePath": "" }
+        }
+      },
+      "rust": {
+        "name": "Rust",
+        "executable": "rust.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "rust.exe", "relativePath": "" }
+        }
+      },
+      "sekiro": {
+        "name": "Sekiro: Shadows Die Twice",
+        "executable": "sekiro.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "sekiro.exe", "relativePath": "" }
+        }
+      },
+      "sverse": {
+        "name": "Shadowverse",
+        "executable": "shadowverse.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "shadowverse.exe", "relativePath": "" }
+        }
+      },
+      "sslive": {
+        "name": "ShellShock Live",
+        "executable": "shellshocklive.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "shellshocklive.exe", "relativePath": "" }
+        }
+      },
+      "civ5": {
+        "name": "Sid Meier's Civilization V",
+        "executable": "civilizationv_dx11.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "civilizationv_dx11.exe", "relativePath": "" }
+        }
+      },
+      "slime": {
+        "name": "Slime Rancher",
+        "executable": "slimerancher.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "slimerancher.exe", "relativePath": "" }
+        }
+      },
+      "smite": {
+        "name": "SMITE",
+        "executable": "smite.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "smite.exe", "relativePath": "" }
+        }
+      },
+      "sonicm": {
+        "name": "Sonic Mania",
+        "executable": "sonicmania.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "sonicmania.exe", "relativePath": "" }
+        }
+      },
+      "spce": {
+        "name": "Space Engineers",
+        "executable": "spaceengineers.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "spaceengineers.exe", "relativePath": "" }
+        }
+      },
+      "swbf": {
+        "name": "Star Wars Battlefront",
+        "executable": "starwarsbattlefront.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "starwarsbattlefront.exe", "relativePath": "" }
+        }
+      },
+      "swtor": {
+        "name": "Star Wars: The Old Republic",
+        "executable": "swtor.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "swtor.exe", "relativePath": "" }
+        }
+      },
+      "starcr": {
+        "name": "StarCraft",
+        "executable": "starcraft.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "starcraft.exe", "relativePath": "" }
+        }
+      },
+      "sc2": {
+        "name": "StarCraft II: Battle Chest",
+        "executable": "sc2_x64.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "sc2_x64.exe", "relativePath": "" }
+        }
+      },
+      "sdew": {
+        "name": "Stardew Valley",
+        "executable": "stardew valley.exe",
+        "relativePath": "stardew valley",
+        "osExecutables": {
+          "win32": { "executable": "stardew valley.exe", "relativePath": "stardew valley" }
+        }
+      },
+      "stella": {
+        "name": "Stellaris",
+        "executable": "stellaris.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "stellaris.exe", "relativePath": "" }
+        }
+      },
+      "subnau": {
+        "name": "Subnautica",
+        "executable": "subnautica.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "subnautica.exe", "relativePath": "" }
+        }
+      },
+      "tts": {
+        "name": "Tabletop Simulator",
+        "executable": "tabletop simulator.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "tabletop simulator.exe", "relativePath": "" }
+        }
+      },
+      "tf2": {
+        "name": "Team Fortress 2",
+        "executable": ">hl2.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": ">hl2.exe", "relativePath": "" }
+        }
+      },
+      "terrar": {
+        "name": "Terraria",
+        "executable": "terraria.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "terraria.exe", "relativePath": "" },
+          "linux": { "executable": "terraria.bin.x86", "relativePath": "" }
+        }
+      },
+      "isaac": {
+        "name": "The Binding of Isaac: Rebirth",
+        "executable": "itempooleditor.exe",
+        "relativePath": "isaacitempooleditor",
+        "osExecutables": {
+          "win32": { "executable": "itempooleditor.exe", "relativePath": "isaacitempooleditor" }
+        }
+      },
+      "skyrim": {
+        "name": "The Elder Scrolls V: Skyrim",
+        "executable": "tesv.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "tesv.exe", "relativePath": "" }
+        }
+      },
+      "sse": {
+        "name": "The Elder Scrolls V: Skyrim - Special Edition",
+        "executable": "skyrimse.exe",
+        "relativePath": "skyrim special edition",
+        "osExecutables": {
+          "win32": { "executable": "skyrimse.exe", "relativePath": "skyrim special edition" }
+        }
+      },
+      "forest": {
+        "name": "The Forest",
+        "executable": "theforestvr.exe",
+        "relativePath": "the forest",
+        "osExecutables": {
+          "win32": { "executable": "theforestvr.exe", "relativePath": "the forest" }
+        }
+      },
+      "sims4": {
+        "name": "The Sims 4",
+        "executable": "ts4_x64.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "ts4_x64.exe", "relativePath": "" }
+        }
+      },
+      "twd": {
+        "name": "The Walking Dead",
+        "executable": "walkingdead101.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "walkingdead101.exe", "relativePath": "" }
+        }
+      },
+      "witch3": {
+        "name": "The Witcher 3: Wild Hunt",
+        "executable": "witcher3.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "witcher3.exe", "relativePath": "" }
+        }
+      },
+      "tol": {
+        "name": "Throne of Lies: Medieval Politics",
+        "executable": "throneoflies.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "throneoflies.exe", "relativePath": "" },
+          "linux": { "executable": "throneoflies.x86", "relativePath": "" }
+        }
+      },
+      "titanf": {
+        "name": "Titanfall 2",
+        "executable": "titanfall2.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "titanfall2.exe", "relativePath": "" }
+        }
+      },
+      "div1": {
+        "name": "Tom Clancy's The Division",
+        "executable": "the division.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "the division.exe", "relativePath": "" }
+        }
+      },
+      "tos": {
+        "name": "Town of Salem",
+        "executable": "townofsalem.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "townofsalem.exe", "relativePath": "" }
+        }
+      },
+      "trove": {
+        "name": "Trove",
+        "executable": "glyphclientapp.exe",
+        "relativePath": "trove",
+        "osExecutables": {
+          "win32": { "executable": "glyphclientapp.exe", "relativePath": "trove" }
+        }
+      },
+      "utale": {
+        "name": "UNDERTALE",
+        "executable": "undertale.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "undertale.exe", "relativePath": "" }
+        }
+      },
+      "va11": {
+        "name": "VA-11 HALL-A",
+        "executable": "va-11 hall a.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "va-11 hall a.exe", "relativePath": "" },
+          "linux": { "executable": "runner\"", "relativePath": "va-11 hall-a" }
+        }
+      },
+      "valhei": {
+        "name": "Valheim",
+        "executable": "valheim.exe",
+        "relativePath": "valheim",
+        "osExecutables": {
+          "win32": { "executable": "valheim.exe", "relativePath": "valheim" }
+        }
+      },
+      "val": {
+        "name": "VALORANT",
+        "executable": "valorant-win64-shipping.exe",
+        "relativePath": "win64",
+        "osExecutables": {
+          "win32": { "executable": "valorant-win64-shipping.exe", "relativePath": "win64" }
+        }
+      },
+      "wt": {
+        "name": "War Thunder",
+        "executable": "aces.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "aces.exe", "relativePath": "" }
+        }
+      },
+      "warfra": {
+        "name": "Warframe",
+        "executable": "warframe.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "warframe.exe", "relativePath": "" }
+        }
+      },
+      "wwm": {
+        "name": "Where Winds Meet",
+        "executable": "where winds meet.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "where winds meet.exe", "relativePath": "" }
+        }
+      },
+      "wow": {
+        "name": "World of Warcraft",
+        "executable": "wow.exe",
+        "relativePath": "_retail_",
+        "osExecutables": {
+          "win32": { "executable": "wow.exe", "relativePath": "_retail_" }
+        }
+      },
+      "wuwa": {
+        "name": "Wuthering Waves",
+        "executable": "client-win64-shipping.exe",
+        "relativePath": "wuthering waves game/client/binaries/win64",
+        "osExecutables": {
+          "win32": { "executable": "client-win64-shipping.exe", "relativePath": "wuthering waves game/client/binaries/win64" }
+        }
+      },
+      "xcom2": {
+        "name": "XCOM 2",
+        "executable": "xcom2.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "xcom2.exe", "relativePath": "" }
+        }
+      },
+      "z1": {
+        "name": "Z1: Battle Royale",
+        "executable": "h1z1.exe",
+        "relativePath": "h1z1 king of the kill",
+        "osExecutables": {
+          "win32": { "executable": "h1z1.exe", "relativePath": "h1z1 king of the kill" }
+        }
+      },
+      "zzz": {
+        "name": "Zenless Zone Zero",
+        "executable": "zenlesszonezero.exe",
+        "relativePath": "",
+        "osExecutables": {
+          "win32": { "executable": "zenlesszonezero.exe", "relativePath": "" }
+        }
+      }
+    };
+
+    const ALL_GAMES = Object.entries(GAMES_DB).map(([uid, entry]) => ({
+      uid,
+      ...entry
+    }));
+
+    // Clipboard helper using execCommand fallback for maximum compatibility
+    const toastEl = document.getElementById('copyToast');
+    let toastTimer = null;
+
+    function copyTextToClipboard(text, customLabel) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(customLabel || `Copied: ${text}`);
+      } catch (err) {
+        showToast('Unable to copy');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('translate-y-3', 'opacity-0');
+      toastEl.classList.add('translate-y-0', 'opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('translate-y-0', 'opacity-100');
+        toastEl.classList.add('translate-y-3', 'opacity-0');
+      }, 1800);
+    }
+
+    document.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('.copy-btn');
+      if (copyBtn && copyBtn.dataset.copy) {
+        copyTextToClipboard(copyBtn.dataset.copy);
+        if (copyBtn.classList.contains('recipe-copy-btn')) {
+          const originalText = copyBtn.textContent.trim();
+          copyBtn.textContent = 'Copied!';
+          copyBtn.classList.add('border-emerald-500/40', 'text-emerald-300');
+          setTimeout(() => {
+            copyBtn.textContent = originalText;
+            copyBtn.classList.remove('border-emerald-500/40', 'text-emerald-300');
+          }, 1500);
+        }
+      }
+    });
+
+    // Interactive Terminal Simulator
+    const terminalCmdEl = document.getElementById('terminalTypedCmd');
+    const terminalOutEl = document.getElementById('terminalOutput');
+    let activeTicker = null;
+    let activeSeconds = 0;
+
+    function formatHMS(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function renderSpoofTerminal({ cmd, label, exePath, pid, timerText }) {
+      if (activeTicker) clearInterval(activeTicker);
+      activeSeconds = 0;
+      terminalCmdEl.textContent = cmd;
+
+      const buildText = (elapsed) => `[*] Preparing spoof for: ${label}
+[+] OS Detected      : win32
+[+] Spoofed Path     : ${exePath}
+[+] Process PID      : ${pid}${timerText ? `\n[+] Auto-Stop Timer  : ${timerText}` : ''}
+
+=========================================
+      Gareeb | Active Process Runner     
+=========================================
+[+] Process Name : ${exePath.split('/').pop()}
+[+] Status       : RUNNING (Idle Mode)
+[!] Keep this window open for quest progress.
+[*] Press Ctrl+C or close window to stop.
+
+[Active Time] ${formatHMS(elapsed)}`;
+
+      terminalOutEl.textContent = buildText(activeSeconds);
+      activeTicker = setInterval(() => {
+        activeSeconds += 1;
+        terminalOutEl.textContent = buildText(activeSeconds);
+      }, 1000);
+    }
+
+    const TERMINAL_PRESETS = {
+      'spoof-gtav': { uid: 'gtav', pid: '48219', timerText: null },
+      'spoof-cs2': { uid: 'cs2', pid: '51902', timerText: null },
+      'spoof-wuwa': { uid: 'wuwa', pid: '49104', timerText: null },
+      'spoof-rivals': { uid: 'rivals', pid: '53410', timerText: null },
+      'spoof-cp2077': { uid: 'cp2077', pid: '46780', timerText: null },
+      'spoof-val': { uid: 'val', pid: '50214', timerText: null }
+    };
+
+    function setTerminalPreset(presetKey) {
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        const isActive = btn.dataset.preset === presetKey;
+        btn.className = isActive
+          ? 'preset-btn rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-300 transition'
+          : 'preset-btn rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1 font-mono text-xs text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-200';
+      });
+
+      const preset = TERMINAL_PRESETS[presetKey];
+      if (!preset) return;
+      const game = GAMES_DB[preset.uid];
+      const rel = game.relativePath ? `${game.relativePath}/` : '';
+      renderSpoofTerminal({
+        cmd: `gareeb -s ${preset.uid}`,
+        label: `${game.name} (${preset.uid})`,
+        exePath: `~/.gareeb/temp_env/${rel}${game.executable}`,
+        pid: preset.pid,
+        timerText: preset.timerText
+      });
+    }
+
+    document.getElementById('terminalPresets').addEventListener('click', (e) => {
+      const btn = e.target.closest('.preset-btn');
+      if (btn) setTerminalPreset(btn.dataset.preset);
+    });
+
+    // Embedded 131-Game Explorer Render & Filter Logic (mirrors CLI -f behavior)
+    const gamesGridEl = document.getElementById('gamesGrid');
+    const emptyGamesMsgEl = document.getElementById('emptyGamesMsg');
+    const uidSearchInputEl = document.getElementById('uidSearchInput');
+    const gamesCountLabelEl = document.getElementById('gamesCountLabel');
+    const resetFilterBtnEl = document.getElementById('resetFilterBtn');
+    const letterFilterBarEl = document.getElementById('letterFilterBar');
+    let selectedLetter = '';
+
+    function buildLetterPills() {
+      const pills = [
+        { key: '', label: 'ALL' },
+        { key: '0-9', label: '0-9' },
+        ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((ch) => ({ key: ch.toLowerCase(), label: ch }))
+      ];
+
+      letterFilterBarEl.innerHTML = pills
+        .map(
+          (p) => `
+          <button
+            type="button"
+            data-letter="${p.key}"
+            class="letter-pill rounded-lg border ${
+              p.key === ''
+                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                : 'border-zinc-800 bg-zinc-900/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+            } px-2 py-1 font-mono text-[11px] transition"
+          >${p.label}</button>
+        `
+        )
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderGamesGrid() {
+      const typedQuery = uidSearchInputEl.value.trim().toLowerCase();
+      let filtered = ALL_GAMES;
+
+      if (typedQuery) {
+        const isSingleChar = typedQuery.length === 1;
+        filtered = ALL_GAMES.filter((g) => {
+          const name = g.name.toLowerCase();
+          const uid = g.uid.toLowerCase();
+          const exe = g.executable.toLowerCase();
+          return isSingleChar
+            ? name.startsWith(typedQuery) || uid.startsWith(typedQuery)
+            : name.includes(typedQuery) || uid.includes(typedQuery) || exe.includes(typedQuery);
+        });
+      } else if (selectedLetter === '0-9') {
+        filtered = ALL_GAMES.filter((g) => /^[0-9]/.test(g.name) || /^[0-9]/.test(g.uid));
+      } else if (selectedLetter) {
+        filtered = ALL_GAMES.filter(
+          (g) => g.name.toLowerCase().startsWith(selectedLetter) || g.uid.toLowerCase().startsWith(selectedLetter)
+        );
+      }
+
+      const hasFilter = Boolean(typedQuery || selectedLetter);
+      gamesCountLabelEl.textContent = `Showing ${filtered.length} of ${ALL_GAMES.length} games`;
+      resetFilterBtnEl.classList.toggle('hidden', !hasFilter);
+
+      if (filtered.length === 0) {
+        gamesGridEl.innerHTML = '';
+        emptyGamesMsgEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyGamesMsgEl.classList.add('hidden');
+      gamesGridEl.innerHTML = filtered
+        .map((g) => {
+          const osList = Object.keys(g.osExecutables || { win32: true });
+          const osBadges = osList
+            .map(
+              (os) =>
+                `<span class="rounded border border-zinc-800 bg-zinc-950/90 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">${escapeHtml(
+                  os
+                )}</span>`
+            )
+            .join('');
+          const fullRel = g.relativePath ? `${g.relativePath}/${g.executable}` : g.executable;
+
+          return `
+          <button
+            type="button"
+            data-copy="gareeb -s ${escapeHtml(g.uid)}"
+            class="copy-btn group flex flex-col justify-between rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-3.5 text-left transition hover:border-emerald-500/40 hover:bg-zinc-900/80"
+          >
+            <div class="flex w-full items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="truncate text-sm font-medium text-zinc-200 group-hover:text-white">${escapeHtml(g.name)}</div>
+                <div class="mt-0.5 truncate font-mono text-[11px] text-zinc-500" title="${escapeHtml(fullRel)}">${escapeHtml(
+            fullRel
+          )}</div>
+              </div>
+              <span class="shrink-0 rounded-md border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-400 group-hover:border-emerald-500/30">
+                ${escapeHtml(g.uid)}
+              </span>
+            </div>
+            <div class="mt-3 flex w-full items-center justify-between border-t border-zinc-800/60 pt-2">
+              <div class="flex items-center gap-1">${osBadges}</div>
+              <span class="font-mono text-[10px] text-zinc-500 group-hover:text-emerald-300">gareeb -s ${escapeHtml(
+                g.uid
+              )}</span>
+            </div>
+          </button>
+        `;
+        })
+        .join('');
+    }
+
+    uidSearchInputEl.addEventListener('input', () => {
+      selectedLetter = '';
+      updateLetterPills('');
+      renderGamesGrid();
+    });
+
+    resetFilterBtnEl.addEventListener('click', () => {
+      selectedLetter = '';
+      uidSearchInputEl.value = '';
+      updateLetterPills('');
+      renderGamesGrid();
+    });
+
+    function updateLetterPills(activeLetter) {
+      document.querySelectorAll('.letter-pill').forEach((pill) => {
+        const isMatch = pill.dataset.letter === activeLetter;
+        pill.className = isMatch
+          ? 'letter-pill rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2 py-1 font-mono text-[11px] text-emerald-300 transition'
+          : 'letter-pill rounded-lg border border-zinc-800 bg-zinc-900/70 px-2 py-1 font-mono text-[11px] text-zinc-400 hover:border-zinc-700 hover:text-zinc-200 transition';
+      });
+    }
+
+    letterFilterBarEl.addEventListener('click', (e) => {
+      const pill = e.target.closest('.letter-pill');
+      if (!pill) return;
+      selectedLetter = pill.dataset.letter;
+      uidSearchInputEl.value = '';
+      updateLetterPills(selectedLetter);
+      renderGamesGrid();
+    });
+
+    // Raw JSON Modal & Copy Controls
+    const rawJsonModalEl = document.getElementById('rawJsonModal');
+    const rawJsonPreEl = document.getElementById('rawJsonPre');
+    const formattedGamesJson = JSON.stringify(GAMES_DB, null, 2);
+
+    document.getElementById('toggleRawJsonBtn').addEventListener('click', () => {
+      rawJsonPreEl.textContent = formattedGamesJson;
+      rawJsonModalEl.classList.remove('hidden');
+      rawJsonModalEl.classList.add('flex');
+    });
+
+    function closeRawJsonModal() {
+      rawJsonModalEl.classList.add('hidden');
+      rawJsonModalEl.classList.remove('flex');
+    }
+
+    document.getElementById('closeRawJsonBtn').addEventListener('click', closeRawJsonModal);
+    rawJsonModalEl.addEventListener('click', (e) => {
+      if (e.target === rawJsonModalEl) closeRawJsonModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !rawJsonModalEl.classList.contains('hidden')) {
+        closeRawJsonModal();
+      }
+    });
+
+    document.getElementById('copyRawJsonBtn').addEventListener('click', () => {
+      copyTextToClipboard(formattedGamesJson, 'Copied database/games.json (131 games)');
+    });
+    document.getElementById('modalCopyJsonBtn').addEventListener('click', () => {
+      copyTextToClipboard(formattedGamesJson, 'Copied database/games.json (131 games)');
+    });
+
+    // Initialize terminal & full 131-game explorer on load
+    window.addEventListener('DOMContentLoaded', () => {
+      buildLetterPills();
+      setTerminalPreset('spoof-gtav');
+      renderGamesGrid();
+    });
+  </script>
+</body>
+</html>
