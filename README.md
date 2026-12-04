@@ -131,5 +131,5 @@ For issues, questions, or feature requests, please open an issue on the project 
 
 ---
 
-**Version:** 1.1.0  
+**Version:** 1.1.1 
 **Last Updated:** December 2026
