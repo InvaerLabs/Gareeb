@@ -14,7 +14,7 @@ License: **Apache License 2.0**
 Gareeb does **not** hook into the Discord client, inject DLLs, or modify Discord's memory or network traffic. Instead, it uses process-level path spoofing:
 
 1. **Mirrored Directory Setup:** When you run a game spoof, Gareeb creates a temporary directory structure inside `temp_env/` matching the target game's `relativePath` (if specified).
-2. **Lightweight Dummy Process:** It copies a tiny idle binary (`dummy.exe` on Windows or `dummy_linux` on Linux) into that mirrored path, renames it to match the target executable (such as `Endfield.exe` or `wwm.exe`), and launches it with any configured arguments.
+2. **Lightweight Dummy Process:** It copies a small runner (`dummy.exe` on Windows or `dummy_linux` on Linux) into that mirrored path, renames it to match the target executable (such as `Endfield.exe` or `wwm.exe`), and launches it with any configured arguments. On Windows, the runner opens a lightweight window titled with the game's display name.
 3. **Quest Detection & Cleanup:** The process stays idle while Discord detects the running executable path/name. When you press `Ctrl+C` or when the `-t` / `--time` timer finishes, Gareeb stops the process and removes `temp_env/`.
 
 Custom games added via the CLI are stored separately in `~/.gareeb/games.json` so they are not overwritten when you update the npm package.
@@ -131,5 +131,5 @@ For issues, questions, or feature requests, please open an issue on the project 
 
 ---
 
-**Version:** 1.1.0  
+**Version:** 1.1.2  
 **Last Updated:** December 2026
