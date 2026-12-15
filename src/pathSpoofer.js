@@ -151,7 +151,14 @@ function takaNai(goribGameData) {
   const boroloxOverride = goribGameData.osExecutables?.[process.platform];
   const asholExeNaam = boroloxOverride?.executable || goribGameData.executable;
   const chorerRasta = boroloxOverride?.relativePath ?? (goribGameData.relativePath || '');
-  const fakaArguments = goribGameData.arguments || [];
+  const fakaArguments = [...(goribGameData.arguments || [])];
+  if (
+    process.platform === 'win32' &&
+    goribGameData.name &&
+    !fakaArguments.includes('--title')
+  ) {
+    fakaArguments.push('--title', goribGameData.name);
+  }
 
   // Step 3: Clean any leftover temporary environment before building a fresh one
   baluKha();
