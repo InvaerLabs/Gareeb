@@ -1830,5 +1830,20 @@
         "relativePath": "h1z1 king of the kill"
       }
     }
+  },
+  "zzz": {
+    "name": "Zenless Zone Zero",
+    "executable": "ZenlessZoneZero.exe",
+    "relativePath": "ZenlessZoneZero Game",
+    "arguments": [
+      "--title",
+      "Zenless Zone Zero"
+    ],
+    "osExecutables": {
+      "win32": {
+        "executable": "ZenlessZoneZero.exe",
+        "relativePath": "ZenlessZoneZero Game"
+      }
+    }
   }
 }
