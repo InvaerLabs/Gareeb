@@ -96,7 +96,8 @@ gareeb [options]
     ```bash
     gareeb --clean
     ```
-
+## 🙏 Credits & Testers
+* **[Ultentin](https://github.com/Ultentin)**    - Windows testing & bug reporting
 
 ## Warnings & Important Notes
 
